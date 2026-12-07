@@ -14,11 +14,13 @@
       "/regression_realdata_v1.html",
       "/matching.html",
       "/forty_eighters/matching_forty_eighters.html",
+      "/continuous_treatments.html",
       "/neuralnets.html",
       "/methods_overview.html",
       "/rdd.html",
       "/syntheticcontrol.html",
       "/conditionaleffect.html",
+      "/heterogeneity.html",
       "/uncertainty.html"
     ]
   }

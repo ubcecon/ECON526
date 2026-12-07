@@ -33,7 +33,7 @@ The objective of the final project is to analyze the causal effect of some polic
 
 - The accompanying code should be well-documented, commented, and easy to follow. It should also be reproducible, meaning that the code should always produce the same results when run from start to finish.
 
-- Aim for a maximum length of 2500 words (about 10 pages if double spaced with a 12 point font, although it may be longer with figures and tables) for the report. There is no minimum length. Longer is not better. AI has made it all too easy to generate lots of low-information text. Be concise.
+- Aim for a maximum length of 2500 words (about 10 pages if double spaced with a 12 point font, although it may be longer with figures and tables) for the report. For projects with a partner, aim for about 50\% longer. There is no minimum length. Longer is not better. AI has made it all too easy to generate lots of low-information text. Be concise.
 
 - Similarly, there are no specific formatting requirements (e.g. double-spaced, APA style, etc.), but the report should be well-formatted and easy to read.
 

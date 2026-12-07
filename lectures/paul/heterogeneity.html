@@ -1,0 +1,1964 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<script src="https://cdn.jsdelivr.net/npm/jquery@3.5.1/dist/jquery.min.js" integrity="sha384-ZvpUoO/+PpLXR1lu4jmpXWu80pZlYUAfxl5NsBMWOEPSjUn/6Z/hRTt8+pR6L4N2" crossorigin="anonymous"></script><script src="site_libs/clipboard/clipboard.min.js"></script>
+<script src="site_libs/quarto-html/tabby.min.js"></script>
+<script src="site_libs/quarto-html/popper.min.js"></script>
+<script src="site_libs/quarto-html/tippy.umd.min.js"></script>
+<link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="site_libs/quarto-html/light-border.css" rel="stylesheet">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" id="quarto-text-highlighting-styles"><meta charset="utf-8">
+  <meta name="generator" content="quarto-1.11.9">
+
+  <meta name="author" content="Paul Schrimpf">
+  <title>ECON 526 – Treatment Heterogeneity: Distributional and Quantile Effects</title>
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/reset.css">
+  <link rel="stylesheet" href="site_libs/revealjs/dist/reveal.css">
+  <style>
+    /* Default styles provided by pandoc.
+    ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+    */
+    span.smallcaps{font-variant: small-caps;}
+    div.columns{display: flex; gap: 1.5em;}
+    div.column{flex: auto;}
+    @media screen {
+    div.columns{gap: min(4vw, 1.5em);}
+    div.column{overflow-x: auto;}
+    }
+    div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+    ul.task-list{list-style: none;}
+    ul.task-list li input[type="checkbox"] {
+      width: 0.8em;
+      margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+      vertical-align: middle;
+    }
+    /* CSS for syntax highlighting */
+    html { -webkit-text-size-adjust: 100%; }
+    pre > code.sourceCode { white-space: pre; position: relative; }
+    pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+    pre > code.sourceCode > span:empty { height: 1.2em; }
+    .sourceCode { overflow: visible; }
+    code.sourceCode > span { color: inherit; text-decoration: inherit; }
+    div.sourceCode { margin: 1em 0; }
+    pre.sourceCode { margin: 0; }
+    @media screen {
+    div.sourceCode { overflow: auto; }
+    }
+    @media print {
+    pre > code.sourceCode { white-space: pre-wrap; }
+    pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+    }
+    pre.numberSource code
+      { counter-reset: source-line 0; }
+    pre.numberSource code > span
+      { position: relative; left: -4em; counter-increment: source-line; }
+    pre.numberSource code > span > a:first-child::before
+      { content: counter(source-line);
+        position: relative; left: -1em; text-align: right; vertical-align: baseline;
+        border: none; display: inline-block;
+        -webkit-touch-callout: none; -webkit-user-select: none;
+        -khtml-user-select: none; -moz-user-select: none;
+        -ms-user-select: none; user-select: none;
+        padding: 0 4px; width: 4em;
+        color: #aaaaaa;
+      }
+    pre.numberSource { margin-left: 3em; border-left: 1px solid #aaaaaa;  padding-left: 4px; }
+    div.sourceCode
+      { color: #003b4f; background-color: #f1f3f5; }
+    @media screen {
+    pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+    }
+    code span { color: #003b4f; } /* Normal */
+    code span.al { color: #ad0000; } /* Alert */
+    code span.an { color: #5e5e5e; } /* Annotation */
+    code span.at { color: #657422; } /* Attribute */
+    code span.bn { color: #ad0000; } /* BaseN */
+    code span.bu { } /* BuiltIn */
+    code span.cf { color: #003b4f; font-weight: bold; } /* ControlFlow */
+    code span.ch { color: #20794d; } /* Char */
+    code span.cn { color: #8f5902; } /* Constant */
+    code span.co { color: #5e5e5e; } /* Comment */
+    code span.cv { color: #5e5e5e; font-style: italic; } /* CommentVar */
+    code span.do { color: #5e5e5e; font-style: italic; } /* Documentation */
+    code span.dt { color: #ad0000; } /* DataType */
+    code span.dv { color: #ad0000; } /* DecVal */
+    code span.er { color: #ad0000; } /* Error */
+    code span.ex { } /* Extension */
+    code span.fl { color: #ad0000; } /* Float */
+    code span.fu { color: #4758ab; } /* Function */
+    code span.im { color: #00769e; } /* Import */
+    code span.in { color: #5e5e5e; } /* Information */
+    code span.kw { color: #003b4f; font-weight: bold; } /* Keyword */
+    code span.op { color: #5e5e5e; } /* Operator */
+    code span.ot { color: #003b4f; } /* Other */
+    code span.pp { color: #ad0000; } /* Preprocessor */
+    code span.sc { color: #5e5e5e; } /* SpecialChar */
+    code span.ss { color: #20794d; } /* SpecialString */
+    code span.st { color: #20794d; } /* String */
+    code span.va { color: #111111; } /* Variable */
+    code span.vs { color: #20794d; } /* VerbatimString */
+    code span.wa { color: #5e5e5e; font-style: italic; } /* Warning */
+    /* CSS for citations */
+    div.csl-bib-body { }
+    div.csl-entry {
+      clear: both;
+    }
+    .hanging-indent div.csl-entry {
+      margin-left:2em;
+      text-indent:-2em;
+    }
+    div.csl-left-margin {
+      min-width:2em;
+      float:left;
+    }
+    div.csl-right-inline {
+      margin-left:2em;
+      padding-left:1em;
+    }
+    div.csl-indent {
+      margin-left: 2em;
+    }  </style>
+  <link rel="stylesheet" href="site_libs/revealjs/dist/theme/quarto-00ad5a49dff614330cd349bcec985ec3.css">
+  <link href="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/reveal-menu/menu.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/reveal-menu/quarto-menu.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/reveal-chalkboard/font-awesome/css/all.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/reveal-chalkboard/style.css" rel="stylesheet">
+  <link href="site_libs/revealjs/plugin/quarto-support/footer.css" rel="stylesheet">
+  <style type="text/css">
+    .reveal div.sourceCode {
+      margin: 0;
+      overflow: auto;
+    }
+    .reveal div.hanging-indent {
+      margin-left: 1em;
+      text-indent: -1em;
+    }
+    .reveal .slide:not(.center) {
+      height: 100%;
+    }
+    .reveal .slide.scrollable {
+      overflow-y: auto;
+    }
+    .reveal .footnotes {
+      height: 100%;
+      overflow-y: auto;
+    }
+    .reveal .slide .absolute {
+      position: absolute;
+      display: block;
+    }
+    .reveal .footnotes ol {
+      counter-reset: ol;
+      list-style-type: none; 
+      margin-left: 0;
+    }
+    .reveal .footnotes ol li:before {
+      counter-increment: ol;
+      content: counter(ol) ". "; 
+    }
+    .reveal .footnotes ol li > p:first-child {
+      display: inline-block;
+    }
+    .reveal .slide ul,
+    .reveal .slide ol {
+      margin-bottom: 0.5em;
+    }
+    .reveal .slide ul li,
+    .reveal .slide ol li {
+      margin-top: 0.4em;
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide ul[role="tablist"] li {
+      margin-bottom: 0;
+    }
+    .reveal .slide ul li > *:first-child,
+    .reveal .slide ol li > *:first-child {
+      margin-block-start: 0;
+    }
+    .reveal .slide ul li > *:last-child,
+    .reveal .slide ol li > *:last-child {
+      margin-block-end: 0;
+    }
+    .reveal .slide .columns:nth-child(3) {
+      margin-block-start: 0.8em;
+    }
+    .reveal blockquote {
+      box-shadow: none;
+    }
+    .reveal .tippy-content>* {
+      margin-top: 0.2em;
+      margin-bottom: 0.7em;
+    }
+    .reveal .tippy-content>*:last-child {
+      margin-bottom: 0.2em;
+    }
+    .reveal .slide > img.stretch.quarto-figure-center,
+    .reveal .slide > img.r-stretch.quarto-figure-center {
+      display: block;
+      margin-left: auto;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-left,
+    .reveal .slide > img.r-stretch.quarto-figure-left  {
+      display: block;
+      margin-left: 0;
+      margin-right: auto; 
+    }
+    .reveal .slide > img.stretch.quarto-figure-right,
+    .reveal .slide > img.r-stretch.quarto-figure-right  {
+      display: block;
+      margin-left: auto;
+      margin-right: 0; 
+    }
+  </style>
+  <script src="https://cdn.jsdelivr.net/npm/requirejs@2.3.6/require.min.js" integrity="sha384-c9c+LnTbwQ3aujuU7ULEPVvgLs+Fn6fJUvIGTsuu1ZcCf11fiEubah0ttpca4ntM sha384-6V1/AdqZRWk1KAlWbKBlGhN7VG4iE/yAZcO6NZPMF8od0vukrvr0tg4qY6NSrItx" crossorigin="anonymous"></script>
+  
+  <script type="application/javascript">define('jquery', [],function() {return window.jQuery;})</script>
+</head>
+<body class="quarto-light">
+  <div class="reveal">
+    <div class="slides">
+
+<section id="title-slide" data-background-image="stanley-tracks.jpg" data-background-size="contain" class="quarto-title-block center">
+  <h1 class="title">Treatment Heterogeneity: Distributional and Quantile Effects</h1>
+  <p class="subtitle">ECON526</p>
+
+<div class="quarto-title-authors">
+<div class="quarto-title-author">
+<div class="quarto-title-author-name">
+Paul Schrimpf
+</div>
+        <p class="quarto-title-affiliation">
+            University of British Columbia
+          </p>
+    </div>
+</div>
+
+</section><section id="TOC">
+<nav role="doc-toc" aria-labelledby="toc-title">
+<h2 id="toc-title">Table of contents</h2>
+<ul>
+<li><a href="#/introduction" id="/toc-introduction">Introduction</a></li>
+<li><a href="#/conditional-effects-recap" id="/toc-conditional-effects-recap">Conditional Effects: Recap</a></li>
+<li><a href="#/distributional-and-quantile-effects" id="/toc-distributional-and-quantile-effects">Distributional and Quantile Effects</a></li>
+<li><a href="#/distributional-and-quantile-effects-in-did" id="/toc-distributional-and-quantile-effects-in-did">Distributional and Quantile Effects in DiD</a></li>
+</ul>
+</nav>
+</section>
+<section>
+<section id="introduction" class="title-slide slide level1 center">
+<h1>Introduction</h1>
+<p><span class="math display">\[
+\def\indep{\perp\!\!\!\perp}
+\def\Er{\mathrm{E}}
+\def\R{\mathbb{R}}
+\def\En{{\mathbb{E}_n}}
+\def\Pr{\mathrm{P}}
+\def\cov{{\mathrm{Cov}}}
+\def\var{{\mathrm{Var}}}
+\newcommand{\norm}[1]{\left\Vert {#1} \right\Vert}
+\newcommand{\abs}[1]{\left\vert {#1} \right\vert}
+\def\inprob{{\,{\buildrel p \over \rightarrow}\,}}
+\def\indist{\,{\buildrel d \over \rightarrow}\,}
+\DeclareMathOperator*{\plim}{plim}
+\DeclareMathOperator*{\argmax}{arg\,max}
+\DeclareMathOperator*{\argmin}{arg\,min}
+\]</span></p>
+</section>
+<section id="why-heterogeneity" class="slide level2">
+<h2>Why Heterogeneity?</h2>
+<ul>
+<li>Almost everything so far: one number, <span class="math inline">\(ATE = \Er[y_i(1) - y_i(0)]\)</span></li>
+<li>One number hides two distinct things:
+<ul>
+<li><strong>who</strong> is affected: conditional effects <span class="math inline">\(CATE(x)\)</span></li>
+<li><strong>how the distribution shifts</strong>: CDFs <span class="math inline">\(F_1(y) - F_0(y)\)</span> and quantiles <span class="math inline">\(Q_1(\tau) - Q_0(\tau)\)</span></li>
+</ul></li>
+<li>Matters for policy targeting, mechanisms, and risk/inequality</li>
+<li><strong>Course themes recur:</strong> flexible ML nuisances + orthogonal scores + cross-fitting</li>
+</ul>
+<aside class="notes">
+<p>The average treatment effect is a policy parameter only if the policy question is “should we treat everyone?”. Most real questions are more fine-grained: whom should we treat, what happens to the losers, does the intervention reduce downside risk or just shift the middle? Answering them requires moving beyond averages.</p>
+<p>Keep two distinct questions separate throughout these slides:</p>
+<ol type="1">
+<li><em>Conditional</em> effects: <span class="math inline">\(E[y(1) - y(0) \mid X = x]\)</span>. Answers “who benefits?” Useful for targeting and for learning about mechanisms.</li>
+<li><em>Distributional / quantile</em> effects: <span class="math inline">\(F_{y(1)}(y) - F_{y(0)}(y)\)</span> (vertical difference between CDFs) and <span class="math inline">\(Q_{y(1)}(\tau) - Q_{y(0)}(\tau)\)</span> (horizontal difference between the <em>same</em> two CDFs). Answers “how does the overall outcome distribution shift?” — including variance, tails, and poverty rates.</li>
+</ol>
+<p>An important distinction to keep in mind throughout: neither of these is the “distribution of individual treatment effects”. The individual effect <span class="math inline">\(y_i(1) - y_i(0)\)</span> is never observed for anyone, and its distribution is not identified without strong assumptions about the <em>dependence</em> (copula) between <span class="math inline">\(y_i(0)\)</span> and <span class="math inline">\(y_i(1)\)</span> — a point we return to in the quantile section.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="two-dimensions-of-heterogeneity" class="slide level2">
+<h2>Two Dimensions of Heterogeneity</h2>
+<table class="caption-top">
+<colgroup>
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+<col style="width: 25%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>dimension</th>
+<th>target</th>
+<th>answers</th>
+<th>main assumptions</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>conditional</td>
+<td><span class="math inline">\(CATE(x) = \Er[y(1) - y(0) \mid X = x]\)</span></td>
+<td>who benefits?</td>
+<td>unconfoundedness / PT, overlap</td>
+</tr>
+<tr class="even">
+<td>distributional / quantile</td>
+<td><span class="math inline">\(F_1(y) - F_0(y)\)</span>, <span class="math inline">\(\;Q_1(\tau) - Q_0(\tau)\)</span></td>
+<td>how does the distribution shift?</td>
+<td>unconfoundedness / PT</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li>Distributional and quantile effects are <strong>horizontal vs.&nbsp;vertical</strong> views of the same marginal CDFs <span class="math inline">\(F_1, F_0\)</span></li>
+<li>Neither identifies the distribution of individual effects <span class="math inline">\(y_i(1) - y_i(0)\)</span></li>
+</ul>
+<aside class="notes">
+<p>Distributional and quantile effects are not fundamentally different objects: <span class="math inline">\(Q_d(\tau) = F_d^{-1}(\tau)\)</span>, so once you identify the counterfactual marginal CDFs <span class="math inline">\(F_{y(1)}\)</span> and <span class="math inline">\(F_{y(0)}\)</span>, both <span class="math inline">\(F_1 - F_0\)</span> and <span class="math inline">\(Q_1 - Q_0\)</span> follow immediately. What differs is statistical convenience: CDF differences are simple averages of indicators <span class="math inline">\(\mathbf{1}\{Y \le y\}\)</span>, whereas quantile inference involves the density <span class="math inline">\(f(q_\tau)\)</span> at the quantile.</p>
+<p>The object that <em>is</em> fundamentally different — quantiles of <span class="math inline">\(y(1) - y(0)\)</span> — requires the joint distribution of <span class="math inline">\((y(0), y(1))\)</span> and is <em>not</em> in the table. It is easy to conflate “quantile treatment effect” with “quantile of the treatment effect”; the simulations later make the distinction concrete.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="roadmap" class="slide level2">
+<h2>Roadmap</h2>
+<ol type="1">
+<li>Conditional effects: flexible learners, orthogonal scores, univariate <span class="math inline">\(CATE(x)\)</span> (see also <a href="./conditionaleffect.html">conditionaleffect.qmd</a>)</li>
+<li>Distributional and quantile effects: counterfactual CDFs, QTE estimators, rank assumptions</li>
+<li><strong>Distributional and quantile effects in DiD</strong> (for staggered DiD, see <a href="./moredid.html">moredid.qmd</a>)</li>
+<li>Real data: minimum wages, Oregon Health Insurance Experiment, and PKH</li>
+</ol>
+<aside class="notes">
+<p>Section 1 reviews conditional effects and illustrates honest CATE estimation with confidence bands. Section 2 covers distributional and quantile effects under unconfoundedness, including RIF regression and the role of rank invariance. Section 3 brings distributional and quantile effects into difference-in-differences (staggered timing and group-time <span class="math inline">\(ATT(g,t)\)</span> are covered in <a href="./moredid.html">moredid.qmd</a>).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="conditional-effects-recap" class="title-slide slide level1 center">
+<h1>Conditional Effects: Recap</h1>
+
+</section>
+<section id="cate-recap" class="slide level2">
+<h2>CATE Recap</h2>
+<p><span class="math display">\[
+CATE(x) = \Er[y_i(1) - y_i(0) \mid X_i = x]
+\]</span></p>
+<ul>
+<li>High dimensional <span class="math inline">\(x\)</span> <span class="math inline">\(\Rightarrow\)</span> hard to communicate, hard to estimate pointwise</li>
+<li>Solution: estimate a <em>proxy</em> <span class="math inline">\(\widehat{CATE}(x)\)</span> with any flexible learner; report low-dimensional summaries
+<ul>
+<li>best linear projection (<span class="math inline">\(BLP\)</span>), grouped average effects (<span class="math inline">\(GATE\)</span>): <span class="citation" data-cites="cddf2023">Chernozhukov et al. (<a href="#/references" role="doc-biblioref" onclick="">2025</a>)</span>, <span class="citation" data-cites="imai2022">Imai and Li (<a href="#/references" role="doc-biblioref" onclick="">2022</a>)</span></li>
+</ul></li>
+<li>Learners: causal forests <span class="citation" data-cites="wagerathey2018">Wager and Athey (<a href="#/references" role="doc-biblioref" onclick="">2018</a>)</span>, <span class="citation" data-cites="atw2019">Athey et al. (<a href="#/references" role="doc-biblioref" onclick="">2019</a>)</span>; R-learner <span class="citation" data-cites="nw2021">Nie and Wager (<a href="#/references" role="doc-biblioref" onclick="">2021</a>)</span>; DR-learner <span class="citation" data-cites="kennedy2023">Kennedy (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span></li>
+<li>Details and code: <a href="./conditionaleffect.html">conditionaleffect.qmd</a></li>
+</ul>
+<aside class="notes">
+<p>Recap the logic from the previous lecture. The key move of the “generic machine learning” literature (<span class="citation" data-cites="cddf2023">Chernozhukov et al. (<a href="#/references" role="doc-biblioref" onclick="">2025</a>)</span>) is to separate <em>prediction</em> from <em>inference</em>: any black-box learner may produce the CATE proxy, and then a second, simple, honest regression step turns the proxy into estimable, interpretable parameters — the BLP slope (how good is my proxy?) and GATEs (what does the effect look like across groups sorted by the proxy?). Sample splitting between the two steps is what makes inference valid even when the proxy is badly overfit or not consistent.</p>
+<p>Why summaries instead of the full CATE surface? (i) communication: nobody can digest a function of 50 covariates; (ii) statistics: CATE(x) pointwise converges at a rate that depends on the smoothness of the regression function and is hopeless in high dimensions; (iii) honest uncertainty quantification for the low-dimensional summaries is possible.</p>
+<p><span class="citation" data-cites="imai2022">Imai and Li (<a href="#/references" role="doc-biblioref" onclick="">2022</a>)</span> provide the designed-based justification for the post-processing regressions; <span class="citation" data-cites="imai2023">Imai and Li (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span> extends the logic to evaluating individualized treatment rules. For treatment rules and policy learning see also <span class="citation" data-cites="kt2018">Kitagawa and Tetenov (<a href="#/references" role="doc-biblioref" onclick="">2018</a>)</span> and <span class="citation" data-cites="aw2021">Athey and Wager (<a href="#/references" role="doc-biblioref" onclick="">2021</a>)</span>: once you can rank units by expected gain, you can optimize assignment under a budget — but the evaluation of the rule must use honest data or you will overstate its value.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="flexible-orthogonal-cross-fitted" class="slide level2">
+<h2>Flexible + Orthogonal + Cross-Fitted</h2>
+<ul>
+<li><p>Nuisances: <span class="math inline">\(m_d(x) = \Er[y \mid D = d, X = x]\)</span>, <span class="math inline">\(e(x) = \Pr(D = 1 \mid X = x)\)</span></p></li>
+<li><p>Orthogonal score for CATE via pseudo-outcome:</p>
+<p><span class="math display">\[\theta_i = \big(\hat{m}_1 - \hat{m}_0\big)(x_i) + \frac{d_i(y_i - \hat{m}_1(x_i))}{\hat{e}(x_i)} - \frac{(1-d_i)(y_i - \hat{m}_0(x_i))}{1 - \hat{e}(x_i)}\]</span></p></li>
+<li><p>Regress <span class="math inline">\(\theta_i\)</span> on <span class="math inline">\(x_i\)</span> with any learner <span class="math inline">\(\Rightarrow\)</span> DR-learner <span class="citation" data-cites="kennedy2023">Kennedy (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span></p></li>
+<li><p>Cross-fit: nuisance predictions out-of-fold <span class="math inline">\(\Rightarrow\)</span> flexible learners OK, no first-order bias</p></li>
+</ul>
+<aside class="notes">
+<p>To verify unbiasedness, write <span class="math inline">\(\theta_i = m_1(x_i) - m_0(x_i) + d_i(y_i - m_1(x_i))/e(x_i) -
+(1-d_i)(y_i - m_0(x_i))/(1 - e(x_i))\)</span> with the <em>true</em> nuisances and check that <span class="math inline">\(E[\theta_i \mid X_i = x] = CATE(x)\)</span>: the two remainder terms each have conditional mean zero.</p>
+<p>The score is Neyman-orthogonal: the Gateaux derivative of the moment condition with respect to <span class="math inline">\(m_0, m_1, e\)</span> is zero at the truth. Hence first-stage estimation errors of order <span class="math inline">\(o_p(n^{-1/4})\)</span> (product-rate condition) do not contaminate the target, and <span class="math inline">\(L_2\)</span> consistency of the nuisances suffices for <span class="math inline">\(\sqrt{n}\)</span> inference on the low-dimensional summary. Cross-fitting (splitting the sample, estimating nuisances on the other folds) is what allows the learners to be arbitrarily complex — random forests, boosted trees, neural nets — without Donsker conditions or empirical-process contortions. This is the double/debiased machine learning recipe of <span class="citation" data-cites="chernozhukov2018">Chernozhukov et al. (<a href="#/references" role="doc-biblioref" onclick="">2018</a>)</span> applied to a heterogeneous-effect target.</p>
+<p>The doubly robust property: the pseudo-outcome is unbiased if <em>either</em> the propensity <span class="math inline">\(e(x)\)</span> <em>or</em> the outcome regressions <span class="math inline">\(m_d(x)\)</span> are correctly estimated. The simulation below makes this concrete.</p>
+<p>Connections: the R-learner of <span class="citation" data-cites="nw2021">Nie and Wager (<a href="#/references" role="doc-biblioref" onclick="">2021</a>)</span> uses a different orthogonalization (residualize <span class="math inline">\(y\)</span> and <span class="math inline">\(d\)</span> on <span class="math inline">\(x\)</span>, then regress the residual outcome on the residual treatment with weights <span class="math inline">\((d - e)^2\)</span>) and has quasi-oracle properties: the CATE estimate performs as if we knew the nuisances. <span class="citation" data-cites="nw2021">Nie and Wager (<a href="#/references" role="doc-biblioref" onclick="">2021</a>)</span> and <span class="citation" data-cites="kennedy2023">Kennedy (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span> explain when regression on the pseudo-outcome is rate-optimal. Causal forests (<span class="citation" data-cites="wagerathey2018">Wager and Athey (<a href="#/references" role="doc-biblioref" onclick="">2018</a>)</span>, <span class="citation" data-cites="atw2019">Athey et al. (<a href="#/references" role="doc-biblioref" onclick="">2019</a>)</span>) implement a related orthogonalization inside the tree-splitting criterion.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="simulation-cate-with-ml-and-orthogonalization" class="slide level2">
+<h2>Simulation: CATE with ML and Orthogonalization</h2>
+<p><span class="math display">\[
+\begin{align*}
+y_i &amp;= m_0(x_i) + d_i \tau(x_i) + \epsilon_i \\
+m_0(x) &amp;= 2.5(x_1^2 + x_2^2), \qquad
+\tau(x) = 1\{x_1 &gt; 0\} + 1.5 x_2 x_3
+\end{align*}
+\]</span></p>
+<ul>
+<li><span class="math inline">\(x_i \sim U([-1,1]^3)\)</span>, selection <span class="math inline">\(e(x) = \Lambda(0.8x_1 - 0.8x_3)\)</span>, <span class="math inline">\(n = 12000\)</span></li>
+<li>Compare: linear projection, plug-in (<span class="math inline">\(\hat m_1 - \hat m_0\)</span>), DR-learner</li>
+<li>Evaluate out of sample: RMSE and correlation with the true CATE</li>
+</ul>
+<div id="4866661a" class="cell" data-execution_count="1">
+<details class="code-fold">
+<summary>imports</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb1-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb1-3"><a aria-label="3"></a><span class="im">from</span> scipy.stats <span class="im">import</span> norm</span>
+<span id="cb1-4"><a aria-label="4"></a><span class="im">import</span> statsmodels.api <span class="im">as</span> sm</span>
+<span id="cb1-5"><a aria-label="5"></a><span class="im">import</span> statsmodels.formula.api <span class="im">as</span> smf</span>
+<span id="cb1-6"><a aria-label="6"></a><span class="im">from</span> sklearn <span class="im">import</span> ensemble, linear_model, model_selection</span>
+<span id="cb1-7"><a aria-label="7"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb1-8"><a aria-label="8"></a><span class="im">from</span> matplotlib <span class="im">import</span> style</span>
+<span id="cb1-9"><a aria-label="9"></a></span>
+<span id="cb1-10"><a aria-label="10"></a>style.use(<span class="st">"fivethirtyeight"</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="fbef73b5" class="cell" data-execution_count="2">
+<details class="code-fold">
+<summary>simulation and estimation functions</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb2-1"><a aria-label="1"></a><span class="kw">def</span> cate_dgp(n<span class="op">=</span><span class="dv">12000</span>, seed<span class="op">=</span><span class="dv">321</span>):</span>
+<span id="cb2-2"><a aria-label="2"></a>    rng <span class="op">=</span> np.random.default_rng(seed)</span>
+<span id="cb2-3"><a aria-label="3"></a>    x <span class="op">=</span> rng.uniform(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, size<span class="op">=</span>(n, <span class="dv">3</span>))</span>
+<span id="cb2-4"><a aria-label="4"></a>    m0 <span class="op">=</span> <span class="fl">2.5</span> <span class="op">*</span> (x[:, <span class="dv">0</span>] <span class="op">**</span> <span class="dv">2</span> <span class="op">+</span> x[:, <span class="dv">1</span>] <span class="op">**</span> <span class="dv">2</span>)</span>
+<span id="cb2-5"><a aria-label="5"></a>    tau <span class="op">=</span> <span class="fl">1.0</span> <span class="op">*</span> (x[:, <span class="dv">0</span>] <span class="op">&gt;</span> <span class="dv">0</span>) <span class="op">+</span> <span class="fl">1.5</span> <span class="op">*</span> x[:, <span class="dv">1</span>] <span class="op">*</span> x[:, <span class="dv">2</span>]</span>
+<span id="cb2-6"><a aria-label="6"></a>    e <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> np.exp(<span class="op">-</span>(<span class="fl">0.8</span> <span class="op">*</span> x[:, <span class="dv">0</span>] <span class="op">-</span> <span class="fl">0.8</span> <span class="op">*</span> x[:, <span class="dv">2</span>])))</span>
+<span id="cb2-7"><a aria-label="7"></a>    d <span class="op">=</span> rng.binomial(<span class="dv">1</span>, e)</span>
+<span id="cb2-8"><a aria-label="8"></a>    y <span class="op">=</span> m0 <span class="op">+</span> d <span class="op">*</span> tau <span class="op">+</span> rng.normal(size<span class="op">=</span>n)</span>
+<span id="cb2-9"><a aria-label="9"></a>    <span class="cf">return</span> x, d, y, tau</span>
+<span id="cb2-10"><a aria-label="10"></a></span>
+<span id="cb2-11"><a aria-label="11"></a></span>
+<span id="cb2-12"><a aria-label="12"></a><span class="kw">def</span> dr_pseudo_outcome(x, y, d, folds):</span>
+<span id="cb2-13"><a aria-label="13"></a>    <span class="co">"""Cross-fitted DR pseudo-outcome (Kennedy 2023)"""</span></span>
+<span id="cb2-14"><a aria-label="14"></a>    mu0 <span class="op">=</span> np.zeros(<span class="bu">len</span>(y))</span>
+<span id="cb2-15"><a aria-label="15"></a>    mu1 <span class="op">=</span> np.zeros(<span class="bu">len</span>(y))</span>
+<span id="cb2-16"><a aria-label="16"></a>    ehat <span class="op">=</span> np.zeros(<span class="bu">len</span>(y))</span>
+<span id="cb2-17"><a aria-label="17"></a>    <span class="cf">for</span> tri, vai <span class="kw">in</span> folds:</span>
+<span id="cb2-18"><a aria-label="18"></a>        m0 <span class="op">=</span> ensemble.GradientBoostingRegressor(max_depth<span class="op">=</span><span class="dv">3</span>, random_state<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb2-19"><a aria-label="19"></a>        m1 <span class="op">=</span> ensemble.GradientBoostingRegressor(max_depth<span class="op">=</span><span class="dv">3</span>, random_state<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb2-20"><a aria-label="20"></a>        eg <span class="op">=</span> ensemble.GradientBoostingClassifier(max_depth<span class="op">=</span><span class="dv">3</span>, random_state<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb2-21"><a aria-label="21"></a>        m0.fit(x[tri][d[tri] <span class="op">==</span> <span class="dv">0</span>], y[tri][d[tri] <span class="op">==</span> <span class="dv">0</span>])</span>
+<span id="cb2-22"><a aria-label="22"></a>        m1.fit(x[tri][d[tri] <span class="op">==</span> <span class="dv">1</span>], y[tri][d[tri] <span class="op">==</span> <span class="dv">1</span>])</span>
+<span id="cb2-23"><a aria-label="23"></a>        eg.fit(x[tri], d[tri])</span>
+<span id="cb2-24"><a aria-label="24"></a>        mu0[vai] <span class="op">=</span> m0.predict(x[vai])</span>
+<span id="cb2-25"><a aria-label="25"></a>        mu1[vai] <span class="op">=</span> m1.predict(x[vai])</span>
+<span id="cb2-26"><a aria-label="26"></a>        ehat[vai] <span class="op">=</span> np.clip(eg.predict_proba(x[vai])[:, <span class="dv">1</span>], <span class="fl">0.05</span>, <span class="fl">0.95</span>)</span>
+<span id="cb2-27"><a aria-label="27"></a>    <span class="cf">return</span> (mu1 <span class="op">-</span> mu0) <span class="op">+</span> d <span class="op">*</span> (y <span class="op">-</span> mu1) <span class="op">/</span> ehat <span class="op">-</span> (<span class="dv">1</span> <span class="op">-</span> d) <span class="op">*</span> (y <span class="op">-</span> mu0) <span class="op">/</span> (<span class="dv">1</span> <span class="op">-</span> ehat)</span>
+<span id="cb2-28"><a aria-label="28"></a></span>
+<span id="cb2-29"><a aria-label="29"></a></span>
+<span id="cb2-30"><a aria-label="30"></a><span class="kw">def</span> eval_cate(tau_hat, tau_true):</span>
+<span id="cb2-31"><a aria-label="31"></a>    <span class="co">"""Out-of-sample accuracy of an estimated CATE proxy"""</span></span>
+<span id="cb2-32"><a aria-label="32"></a>    <span class="cf">return</span> pd.Series(</span>
+<span id="cb2-33"><a aria-label="33"></a>        {</span>
+<span id="cb2-34"><a aria-label="34"></a>            <span class="st">"RMSE"</span>: np.sqrt(np.mean((tau_hat <span class="op">-</span> tau_true) <span class="op">**</span> <span class="dv">2</span>)),</span>
+<span id="cb2-35"><a aria-label="35"></a>            <span class="st">"corr"</span>: np.corrcoef(tau_hat, tau_true)[<span class="dv">0</span>, <span class="dv">1</span>],</span>
+<span id="cb2-36"><a aria-label="36"></a>            <span class="st">"mean proxy"</span>: tau_hat.mean(),</span>
+<span id="cb2-37"><a aria-label="37"></a>        }</span>
+<span id="cb2-38"><a aria-label="38"></a>    )</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+<div id="2ec0183a" class="cell" data-execution_count="3">
+<div class="cell-output cell-output-display" data-execution_count="3">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">RMSE</th>
+<th data-quarto-table-cell-role="th">corr</th>
+<th data-quarto-table-cell-role="th">mean proxy</th>
+<th data-quarto-table-cell-role="th">true ATE</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">linear projection</th>
+<td>0.633</td>
+<td>0.597</td>
+<td>0.516</td>
+<td>0.492</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">plug-in</th>
+<td>0.311</td>
+<td>0.903</td>
+<td>0.510</td>
+<td>0.492</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">DR-learner</th>
+<td>0.371</td>
+<td>0.856</td>
+<td>0.499</td>
+<td>0.492</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>How to read the output table:</p>
+<ul>
+<li><em>RMSE</em>: distance between the proxy <span class="math inline">\(\widehat{CATE}(x)\)</span> and the truth on a held-out test set. Ideal is 0.</li>
+<li><em>corr</em>: correlation between proxy and true CATE. Ideal is 1.</li>
+<li><em>mean proxy</em>: compare to the true ATE in the last column.</li>
+</ul>
+<p>The linear projection is badly wrong because the true CATE has a threshold in <span class="math inline">\(x_1\)</span> and an interaction <span class="math inline">\(x_2 x_3\)</span>; the two flexible methods recover the shape. The DR-learner trails the plug-in slightly here because the pseudo-outcome is noisier, but both flexible methods dominate the linear model and the DR-learner is robust to first-stage misspecification.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="simulation-univariate-catex-with-confidence-bands" class="slide level2">
+<h2>Simulation: Univariate <span class="math inline">\(CATE(x)\)</span> with Confidence Bands</h2>
+<ul>
+<li>Scalar <span class="math inline">\(x_i \sim U[-1,1]\)</span>, <span class="math inline">\(m_0(x) = 2x^2\)</span>, <span class="math inline">\(\tau(x) = \sin(2.5x) + 0.5x\)</span></li>
+<li>Cross-fit DR pseudo-outcome <span class="math inline">\(\theta_i\)</span>, then fit cubic B-spline <span class="math inline">\(\theta_i \approx B(x_i)'\beta\)</span> with HC3 SEs</li>
+</ul>
+<div id="c5dbf0c2" class="cell" data-execution_count="4">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="im">from</span> scipy.interpolate <span class="im">import</span> BSpline</span>
+<span id="cb3-2"><a aria-label="2"></a></span>
+<span id="cb3-3"><a aria-label="3"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">42</span>)</span>
+<span id="cb3-4"><a aria-label="4"></a>n_u <span class="op">=</span> <span class="dv">2500</span></span>
+<span id="cb3-5"><a aria-label="5"></a>xu <span class="op">=</span> rng.uniform(<span class="op">-</span><span class="dv">1</span>, <span class="dv">1</span>, size<span class="op">=</span>n_u)</span>
+<span id="cb3-6"><a aria-label="6"></a>e_u <span class="op">=</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> np.exp(<span class="op">-</span><span class="fl">0.8</span> <span class="op">*</span> xu))</span>
+<span id="cb3-7"><a aria-label="7"></a>du <span class="op">=</span> rng.binomial(<span class="dv">1</span>, e_u)</span>
+<span id="cb3-8"><a aria-label="8"></a>tau_u_true <span class="op">=</span> np.sin(<span class="fl">2.5</span> <span class="op">*</span> xu) <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> xu</span>
+<span id="cb3-9"><a aria-label="9"></a>yu <span class="op">=</span> <span class="fl">2.0</span> <span class="op">*</span> xu<span class="op">**</span><span class="dv">2</span> <span class="op">+</span> du <span class="op">*</span> tau_u_true <span class="op">+</span> rng.normal(<span class="dv">0</span>, <span class="fl">0.7</span>, size<span class="op">=</span>n_u)</span>
+<span id="cb3-10"><a aria-label="10"></a></span>
+<span id="cb3-11"><a aria-label="11"></a>kf_u <span class="op">=</span> model_selection.KFold(<span class="dv">5</span>, shuffle<span class="op">=</span><span class="va">True</span>, random_state<span class="op">=</span><span class="dv">42</span>)</span>
+<span id="cb3-12"><a aria-label="12"></a>theta_u <span class="op">=</span> dr_pseudo_outcome(xu[:, <span class="va">None</span>], yu, du, <span class="bu">list</span>(kf_u.split(xu)))</span>
+<span id="cb3-13"><a aria-label="13"></a></span>
+<span id="cb3-14"><a aria-label="14"></a>knots <span class="op">=</span> np.array([<span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="dv">1</span>, <span class="op">-</span><span class="fl">0.5</span>, <span class="fl">0.0</span>, <span class="fl">0.5</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>, <span class="dv">1</span>], dtype<span class="op">=</span><span class="bu">float</span>)</span>
+<span id="cb3-15"><a aria-label="15"></a>B_u <span class="op">=</span> BSpline.design_matrix(xu, knots, <span class="dv">3</span>).toarray()</span>
+<span id="cb3-16"><a aria-label="16"></a>fit_u <span class="op">=</span> sm.OLS(theta_u, B_u).fit(cov_type<span class="op">=</span><span class="st">"HC3"</span>)</span>
+<span id="cb3-17"><a aria-label="17"></a></span>
+<span id="cb3-18"><a aria-label="18"></a>x_grid <span class="op">=</span> np.linspace(<span class="op">-</span><span class="fl">0.98</span>, <span class="fl">0.98</span>, <span class="dv">200</span>)</span>
+<span id="cb3-19"><a aria-label="19"></a>B_grid <span class="op">=</span> BSpline.design_matrix(x_grid, knots, <span class="dv">3</span>).toarray()</span>
+<span id="cb3-20"><a aria-label="20"></a>pred_u <span class="op">=</span> B_grid <span class="op">@</span> fit_u.params</span>
+<span id="cb3-21"><a aria-label="21"></a>se_u <span class="op">=</span> np.sqrt(np.<span class="bu">sum</span>((B_grid <span class="op">@</span> fit_u.cov_params()) <span class="op">*</span> B_grid, axis<span class="op">=</span><span class="dv">1</span>))</span>
+<span id="cb3-22"><a aria-label="22"></a></span>
+<span id="cb3-23"><a aria-label="23"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">5</span>))</span>
+<span id="cb3-24"><a aria-label="24"></a>ax.plot(x_grid, np.sin(<span class="fl">2.5</span> <span class="op">*</span> x_grid) <span class="op">+</span> <span class="fl">0.5</span> <span class="op">*</span> x_grid, <span class="st">"k--"</span>, lw<span class="op">=</span><span class="fl">2.5</span>, label<span class="op">=</span><span class="st">"True $</span><span class="ch">\\</span><span class="st">tau(x)$"</span>)</span>
+<span id="cb3-25"><a aria-label="25"></a>ax.plot(x_grid, pred_u, lw<span class="op">=</span><span class="fl">2.5</span>, label<span class="op">=</span><span class="st">"DR-spline $</span><span class="ch">\\</span><span class="st">widehat</span><span class="sc">{CATE}</span><span class="st">(x)$"</span>)</span>
+<span id="cb3-26"><a aria-label="26"></a>ax.fill_between(x_grid, pred_u <span class="op">-</span> <span class="fl">1.96</span> <span class="op">*</span> se_u, pred_u <span class="op">+</span> <span class="fl">1.96</span> <span class="op">*</span> se_u, alpha<span class="op">=</span><span class="fl">0.25</span>, label<span class="op">=</span><span class="st">"95% pointwise CI"</span>)</span>
+<span id="cb3-27"><a aria-label="27"></a>ax.<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"$x$"</span>, ylabel<span class="op">=</span><span class="st">"$E[Y(1)-Y(0) </span><span class="ch">\\</span><span class="st">mid X=x]$"</span>, title<span class="op">=</span><span class="st">"Univariate CATE with DR Pseudo-Outcome"</span>)</span>
+<span id="cb3-28"><a aria-label="28"></a>ax.legend()</span>
+<span id="cb3-29"><a aria-label="29"></a>fig.tight_layout()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+
+<aside class="notes">
+<p>Because the DR pseudo-outcome <span class="math inline">\(\theta_i\)</span> is Neyman-orthogonal and cross-fitted, regressing <span class="math inline">\(\theta_i\)</span> on a low-dimensional basis <span class="math inline">\(B(x_i)\)</span> (here a cubic B-spline with 3 interior knots) lets us compute standard heteroskedasticity-robust (HC3) confidence bands directly—the first-stage estimation error in <span class="math inline">\(\hat{m}_0, \hat{m}_1, \hat{e}\)</span> does not affect the asymptotic variance of <span class="math inline">\(\hat{\beta}\)</span> to first order. Notice how the confidence bands widen slightly near the boundaries <span class="math inline">\(x = \pm 1\)</span> where data are sparser and overlap is weaker.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section><section id="simulation-univariate-catex-with-confidence-bands-output" class="slide level2 output-location-slide"><h2>Simulation: Univariate <span class="math inline">\(CATE(x)\)</span> with Confidence Bands</h2><div class="cell output-location-slide" data-execution_count="4">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="heterogeneity_files/figure-revealjs/cell-5-output-1.png" width="842" height="458"></p>
+</figure>
+</div>
+</div>
+</div></section></section>
+<section>
+<section id="distributional-and-quantile-effects" class="title-slide slide level1 center">
+<h1>Distributional and Quantile Effects</h1>
+
+</section>
+<section id="means-hide-a-lot" class="slide level2">
+<h2>Means Hide a Lot</h2>
+<ul>
+<li><span class="citation" data-cites="bgh2006">Bitler et al. (<a href="#/references" role="doc-biblioref" onclick="">2006</a>)</span>: welfare reform experiments — similar mean effects, very different distributional effects</li>
+<li><span class="citation" data-cites="finkelstein2012oregon">Finkelstein et al. (<a href="#/references" role="doc-biblioref" onclick="">2012</a>)</span>: insurance shifts the <em>distribution</em> of health care use (extensive margin &amp; quantiles) and reduces tail financial risk (<code>catastrophic</code> spending)</li>
+<li>Two treatments with the same ATE can
+<ul>
+<li>shrink or inflate the variance</li>
+<li>help the lower tail and hurt the upper tail</li>
+<li>leave the mean unchanged and still change poverty rates</li>
+</ul></li>
+</ul>
+<aside class="notes">
+<p>Motivate with concrete policy questions: does a job program reduce the risk of very bad outcomes (downside risk) or mainly create upside? Does a class-size reduction reduce the failure rate or lift the top? A policy maker who cares about poverty, risk, or inequality needs distributional evidence.</p>
+<p><span class="citation" data-cites="bgh2006">Bitler et al. (<a href="#/references" role="doc-biblioref" onclick="">2006</a>)</span> is the canonical demonstration in economics: randomized welfare reform evaluations (Florida’s AFDC waiver, Connecticut’s jobs-first) produce similar estimated mean earnings effects but strikingly different distributional effects — in one design the reduction in earnings variance and the effects at the bottom dominate. They show that “mean impacts miss” both the direction of policy relevance and the ability to discriminate between structural models.</p>
+<p><span class="citation" data-cites="finkelstein2012oregon">Finkelstein et al. (<a href="#/references" role="doc-biblioref" onclick="">2012</a>)</span> (the Oregon health insurance experiment) is an RCT with distributional outcomes (probability of any health care use, catastrophic expenditures). Its data are public (<span class="citation" data-cites="finkelstein2012data">Finkelstein and Baicker (<a href="#/references" role="doc-biblioref" onclick="">2012</a>)</span>) and are used elsewhere in this course.</p>
+<p>Terminology discipline: “distributional effects” here means effects <em>on the distribution</em> — differences between the marginal counterfactual distributions. “Distribution of effects” means the distribution of individual treatment effects <span class="math inline">\(y(1) - y(0)\)</span>, which is a different, generally unidentified object. Keep the two distinct.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="distributional-treatment-effects" class="slide level2">
+<h2>Distributional Treatment Effects</h2>
+<ul>
+<li>Counterfactual CDFs: <span class="math inline">\(F_d(y) = \Pr(y_i(d) \leq y)\)</span>, <span class="math inline">\(d = 0, 1\)</span></li>
+<li>Distributional treatment effect: <span class="math inline">\(DTE(y) = F_1(y) - F_0(y)\)</span></li>
+<li>Functionals of <span class="math inline">\(DTE\)</span>:
+<ul>
+<li>stochastic dominance checks</li>
+<li><span class="math inline">\(\sup_y \abs{F_1(y) - F_0(y)}\)</span> (KS-type distance) <span class="citation" data-cites="cfm2013">Chernozhukov, Fernández-Val, and Melly (<a href="#/references" role="doc-biblioref" onclick="">2013</a>)</span></li>
+<li>variance, poverty gaps, any <span class="math inline">\(\int \phi(y) dF_d(y)\)</span></li>
+</ul></li>
+<li>Identified whenever the marginals <span class="math inline">\(F_d\)</span> are</li>
+</ul>
+<aside class="notes">
+<p>Identification: under unconfoundedness, <span class="math inline">\(F_1(y) = \Er[\mathbf{1}\{Y_i \le y\} D_i / e(X_i)]\)</span> (IPW — note we do <em>not</em> divide by <span class="math inline">\(\Er[D_i]\)</span>, since <span class="math inline">\(\Er[D_i / e(X_i) \mid X_i] = 1\)</span>) or via outcome regression / g-computation <span class="math inline">\(F_1(y) = \Er[\Pr(Y_i \le y \mid D_i = 1, X_i)]\)</span>. In DiD, unconfoundedness is replaced with distributional parallel trends or Changes-in-Changes (covered later).</p>
+<p>Estimation strategies:</p>
+<ol type="1">
+<li><em>IPW / reweighting</em>: weight treated by inverse propensity to build the counterfactual distribution (see <span class="citation" data-cites="firpo2007">Firpo (<a href="#/references" role="doc-biblioref" onclick="">2007</a>)</span> for IPW QTEs).</li>
+<li><em>Outcome regression (g-computation)</em>: estimate conditional CDFs, average over the target covariate distribution.</li>
+<li><em>Doubly robust</em>: combine both; <span class="citation" data-cites="cfm2013">Chernozhukov, Fernández-Val, and Melly (<a href="#/references" role="doc-biblioref" onclick="">2013</a>)</span> develop the full inference theory for counterfactual distributions and quantile effects, including simultaneous confidence bands. <span class="citation" data-cites="cfvw2024">Chernozhukov et al. (<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span> extend distribution regression with panel/network dependence and give simultaneous bands for quantile effects.</li>
+</ol>
+<p>Inference is harder than for means: the empirical CDF is a nonparametric object; use the bootstrap (Kolmogorov-Smirnov-type critical values for sup functionals, or Andrews’ moment selection for stochastic dominance). For quantiles, the influence function involves the density at the quantile — this is where the RIF regression of <span class="citation" data-cites="ffl2009">Firpo et al. (<a href="#/references" role="doc-biblioref" onclick="">2009</a>)</span> shines, because it turns the problem into a regression.</p>
+<p>A caveat worth repeating: the DTE is a functional of two marginal distributions; it tells you nothing about who gains and who loses jointly. Two DGPs with identical DTEs can have opposite patterns of individual gains/losses.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="quantile-treatment-effects" class="slide level2">
+<h2>Quantile Treatment Effects</h2>
+<ul>
+<li>Counterfactual quantiles: <span class="math inline">\(Q_d(\tau) = \inf\{y : F_d(y) \ge \tau\}\)</span>, <span class="math inline">\(d = 0, 1\)</span></li>
+<li>Quantile treatment effect: <span class="math inline">\(QTE(\tau) = Q_1(\tau) - Q_0(\tau)\)</span></li>
+<li>Why care?
+<ul>
+<li>Robust to outliers in skewed outcomes (e.g., earnings)</li>
+<li>Separates lower-tail effects (poverty/downside risk) from upper-tail effects (inequality)</li>
+</ul></li>
+<li>Conditional version: <span class="math inline">\(CQTE(x, \tau) = Q_{y(1) \mid X=x}(\tau) - Q_{y(0) \mid X=x}(\tau)\)</span></li>
+</ul>
+<aside class="notes">
+<p>Define quantiles carefully: <span class="math inline">\(Q_d(\tau) = \inf\{y : F_d(y) \ge \tau\}\)</span>. The QTE is the horizontal difference between the two marginal counterfactual CDFs <span class="math inline">\(F_1\)</span> and <span class="math inline">\(F_0\)</span> (whereas the DTE is the vertical difference). Once the marginals <span class="math inline">\(F_d\)</span> are identified under unconfoundedness and overlap (or distributional parallel trends in DiD), <span class="math inline">\(QTE(\tau)\)</span> is identified as well.</p>
+<p>Why quantiles rather than means: means of skewed outcomes like earnings are dominated by a few large values, whereas median and upper-quantile effects answer “what happens to the typical participant?” and “who gains a lot?”. Quantile effects also describe changes in inequality: a treatment with positive effects at the top and negative effects at the bottom widens the distribution.</p>
+<p>Estimation strategies (covered in the applications and references): - Unconditional QTE: IPW (<span class="citation" data-cites="firpo2007">Firpo (<a href="#/references" role="doc-biblioref" onclick="">2007</a>)</span>), RIF regression (<span class="citation" data-cites="ffl2009">Firpo et al. (<a href="#/references" role="doc-biblioref" onclick="">2009</a>)</span>), or distribution regression (<span class="citation" data-cites="cfm2013">Chernozhukov, Fernández-Val, and Melly (<a href="#/references" role="doc-biblioref" onclick="">2013</a>)</span>, <span class="citation" data-cites="cfvw2024">Chernozhukov et al. (<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span>). - Conditional QTE: quantile regression (<span class="citation" data-cites="kb1978">Koenker and Bassett (<a href="#/references" role="doc-biblioref" onclick="">1978</a>)</span>) or quantile regression forests (<span class="citation" data-cites="m2006">Meinshausen (<a href="#/references" role="doc-biblioref" onclick="">2006</a>)</span>). Note that averaging <span class="math inline">\(CQTE(x, \tau)\)</span> over <span class="math inline">\(x\)</span> does <em>not</em> equal the unconditional <span class="math inline">\(QTE(\tau)\)</span>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="simulation-zero-average-effect-neq-no-effect" class="slide level2">
+<h2>Simulation: Zero Average Effect <span class="math inline">\(\neq\)</span> No Effect</h2>
+<p><span class="math display">\[
+y_i = x_{i1} + (1 + d_i)\epsilon_i
+\]</span></p>
+<ul>
+<li>Treatment effect <span class="math inline">\(\epsilon_i\)</span>: mean zero, but changes the spread</li>
+<li><span class="math inline">\(\Rightarrow\)</span> <span class="math inline">\(ATE = 0\)</span>, distributional and quantile effects <span class="math inline">\(\neq 0\)</span></li>
+</ul>
+<div id="e4eba88b" class="cell" data-execution_count="5">
+<details class="code-fold">
+<summary>bootstrap QTE helper</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb4-1"><a aria-label="1"></a><span class="kw">def</span> quantile_effects(y, d, taus, B<span class="op">=</span><span class="dv">300</span>, seed<span class="op">=</span><span class="dv">11</span>):</span>
+<span id="cb4-2"><a aria-label="2"></a>    rng <span class="op">=</span> np.random.default_rng(seed)</span>
+<span id="cb4-3"><a aria-label="3"></a>    y1, y0 <span class="op">=</span> y[d <span class="op">==</span> <span class="dv">1</span>], y[d <span class="op">==</span> <span class="dv">0</span>]</span>
+<span id="cb4-4"><a aria-label="4"></a>    qte <span class="op">=</span> np.quantile(y1, taus) <span class="op">-</span> np.quantile(y0, taus)</span>
+<span id="cb4-5"><a aria-label="5"></a>    boot <span class="op">=</span> np.zeros((B, <span class="bu">len</span>(taus)))</span>
+<span id="cb4-6"><a aria-label="6"></a>    <span class="cf">for</span> b <span class="kw">in</span> <span class="bu">range</span>(B):</span>
+<span id="cb4-7"><a aria-label="7"></a>        boot[b] <span class="op">=</span> np.quantile(rng.choice(y1, <span class="bu">len</span>(y1)), taus) <span class="op">-</span> np.quantile(</span>
+<span id="cb4-8"><a aria-label="8"></a>            rng.choice(y0, <span class="bu">len</span>(y0)), taus</span>
+<span id="cb4-9"><a aria-label="9"></a>        )</span>
+<span id="cb4-10"><a aria-label="10"></a>    lo, hi <span class="op">=</span> np.quantile(boot, [<span class="fl">0.025</span>, <span class="fl">0.975</span>], axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb4-11"><a aria-label="11"></a>    <span class="cf">return</span> qte, lo, hi</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="simulation-zero-average-effect-plot" class="slide level2">
+<h2>Simulation: Zero Average Effect (Plot)</h2>
+<div id="b5bd1108" class="cell" data-execution_count="6">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="heterogeneity_files/figure-revealjs/cell-7-output-1.png" width="1227" height="458"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="simulation-zero-average-effect-summary" class="slide level2">
+<h2>Simulation: Zero Average Effect (Summary)</h2>
+<div id="93090ca0" class="cell" data-execution_count="7">
+<div class="cell-output cell-output-display" data-execution_count="7">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">estimate</th>
+<th data-quarto-table-cell-role="th">se</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">statistic</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">mean difference</th>
+<td>-0.0302</td>
+<td>0.0586</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">KS sup|F1-F0|</th>
+<td>0.1169</td>
+<td>NaN</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>The DGP: <span class="math inline">\(y(0) = x_1 + \epsilon\)</span>, <span class="math inline">\(y(1) = x_1 + 2\epsilon\)</span>. The individual effect is <span class="math inline">\(\epsilon_i\)</span>, mean zero. So:</p>
+<ul>
+<li>The ATE is exactly zero and the difference in means is statistically indistinguishable from zero — a researcher reporting only means concludes “no effect”.</li>
+<li>The counterfactual distributions differ everywhere except the center: <span class="math inline">\(y(0) \sim N(0, 2)\)</span>, <span class="math inline">\(y(1) \sim N(0, 5)\)</span> (variance of <span class="math inline">\(x_1 + \epsilon\)</span> is <span class="math inline">\(1 + 1 = 2\)</span>; of <span class="math inline">\(x_1 + 2\epsilon\)</span> is <span class="math inline">\(1 + 4 = 5\)</span>). The KS statistic is around 0.12: clearly nonzero with this sample size.</li>
+<li>The true marginal QTE is <span class="math inline">\(Q_1(\tau) - Q_0(\tau) = (\sqrt{5} -
+\sqrt{2})\Phi^{-1}(\tau)\)</span>: negative in the lower tail, zero at the median, positive in the upper tail. Treatment <em>increases inequality/spread</em> without changing the mean.</li>
+</ul>
+<p>Note that the QTE here is <span class="math inline">\((\sqrt 5 - \sqrt 2)\Phi^{-1}(\tau) \approx 0.82
+\Phi^{-1}(\tau)\)</span>, while the quantiles of the individual effect (<span class="math inline">\(\epsilon\)</span>) are <span class="math inline">\(\Phi^{-1}(\tau)\)</span> — the two differ even in this simple DGP. The next slides explain why.</p>
+<p>Bootstrapping quantile effects: resample within treatment groups (never resample the treatment assignment if you want conditional inference), or bootstrap the whole sample if treatment is random. For clustered data (PKH below) resample clusters.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="qte-neq-quantiles-of-individual-effects" class="slide level2">
+<h2>QTE <span class="math inline">\(\neq\)</span> Quantiles of Individual Effects</h2>
+<ul>
+<li><span class="math inline">\(QTE(\tau)\)</span> compares <em>different units</em> at the same <span class="math inline">\(\tau\)</span></li>
+<li>Distribution of individual effects: quantiles of <span class="math inline">\(y_i(1) - y_i(0)\)</span></li>
+<li>Requires the <em>joint</em> distribution of <span class="math inline">\((y(0), y(1))\)</span>: rank invariance (same unit keeps its rank) <span class="citation" data-cites="hsc1997">Heckman et al. (<a href="#/references" role="doc-biblioref" onclick="">1997</a>)</span></li>
+<li>Without rank assumptions: only bounds; means are special (<span class="math inline">\(E[y(1) - y(0)]\)</span> needs no copula)</li>
+</ul>
+<aside class="notes">
+<p>The identity <span class="math inline">\(Q_{y(1)}(\tau) - Q_{y(0)}(\tau) = Q_{y(1) - y(0)}(\tau)\)</span> holds <strong>if and only if</strong> the two potential outcomes are comonotonic at the relevant ranks (rank invariance: <span class="math inline">\(y_i(1) = Q_1(U_i)\)</span>, <span class="math inline">\(y_i(0) =
+Q_0(U_i)\)</span> with the same <span class="math inline">\(U_i\)</span>). In general quantiles are not additive: <span class="math inline">\(Q_{A+B} \ne Q_A + Q_B\)</span> unless <span class="math inline">\(A, B\)</span> are perfectly positively dependent.</p>
+<p><span class="citation" data-cites="hsc1997">Heckman et al. (<a href="#/references" role="doc-biblioref" onclick="">1997</a>)</span> emphasize that the distribution of programme impacts is the object structural models care about, and that it is not identified from experimental data without assumptions on the dependence of <span class="math inline">\((y(0), y(1))\)</span>. They show what is learned under rank invariance vs rank similarity vs nothing (Fréchet-Hoeffding bounds are wide).</p>
+<p>Economically: rank invariance means the unit that would do best without treatment also gains the most from treatment (or at least keeps its order). Whether that is plausible is a substantive question: - plausible-ish: permanent ability components (test scores, wages with strong permanent component) - implausible: outcomes dominated by transitory shocks (health expenditures, monthly earnings)</p>
+<p>The mean <span class="math inline">\(E[y(1) - y(0)]\)</span> is identified because expectations are linear — no copula needed. Everything else about the distribution of effects is assumption-driven. The next simulation quantifies how much.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="simulation-rank-invariance-matters" class="slide level2">
+<h2>Simulation: Rank Invariance Matters</h2>
+<ul>
+<li>Same marginals <span class="math inline">\(Q_{y(0)}\)</span>, <span class="math inline">\(Q_{y(1)}\)</span> in both worlds; different copulas</li>
+<li><span class="math inline">\(Q_{y(0)}(\tau) = \Phi^{-1}(\tau)\)</span>, <span class="math inline">\(Q_{y(1)}(\tau) = \Phi^{-1}(\tau) + 0.2 + 1.2\tau\)</span></li>
+</ul>
+<div id="d2308e7b" class="cell" data-execution_count="8">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">7</span>)</span>
+<span id="cb5-2"><a aria-label="2"></a>n <span class="op">=</span> <span class="dv">200_000</span></span>
+<span id="cb5-3"><a aria-label="3"></a>u <span class="op">=</span> rng.uniform(size<span class="op">=</span>n)</span>
+<span id="cb5-4"><a aria-label="4"></a>rho <span class="op">=</span> <span class="fl">0.3</span></span>
+<span id="cb5-5"><a aria-label="5"></a>z <span class="op">=</span> norm.ppf(u)</span>
+<span id="cb5-6"><a aria-label="6"></a>v <span class="op">=</span> norm.cdf(rho <span class="op">*</span> z <span class="op">+</span> np.sqrt(<span class="dv">1</span> <span class="op">-</span> rho<span class="op">**</span><span class="dv">2</span>) <span class="op">*</span> norm.ppf(rng.uniform(size<span class="op">=</span>n)))</span>
+<span id="cb5-7"><a aria-label="7"></a></span>
+<span id="cb5-8"><a aria-label="8"></a>y0 <span class="op">=</span> z</span>
+<span id="cb5-9"><a aria-label="9"></a>y1_ri <span class="op">=</span> z <span class="op">+</span> <span class="fl">0.2</span> <span class="op">+</span> <span class="fl">1.2</span> <span class="op">*</span> u  <span class="co"># rank invariance: same u</span></span>
+<span id="cb5-10"><a aria-label="10"></a>y1_rs <span class="op">=</span> norm.ppf(v) <span class="op">+</span> <span class="fl">0.2</span> <span class="op">+</span> <span class="fl">1.2</span> <span class="op">*</span> v  <span class="co"># rank switching</span></span>
+<span id="cb5-11"><a aria-label="11"></a></span>
+<span id="cb5-12"><a aria-label="12"></a>taus <span class="op">=</span> np.linspace(<span class="fl">0.05</span>, <span class="fl">0.95</span>, <span class="dv">19</span>)</span>
+<span id="cb5-13"><a aria-label="13"></a>qte <span class="op">=</span> (norm.ppf(taus) <span class="op">+</span> <span class="fl">0.2</span> <span class="op">+</span> <span class="fl">1.2</span> <span class="op">*</span> taus) <span class="op">-</span> norm.ppf(taus)</span>
+<span id="cb5-14"><a aria-label="14"></a>q_eff_ri <span class="op">=</span> np.quantile(y1_ri <span class="op">-</span> y0, taus)</span>
+<span id="cb5-15"><a aria-label="15"></a>q_eff_rs <span class="op">=</span> np.quantile(y1_rs <span class="op">-</span> y0, taus)</span>
+<span id="cb5-16"><a aria-label="16"></a></span>
+<span id="cb5-17"><a aria-label="17"></a>fig, ax <span class="op">=</span> plt.subplots(figsize<span class="op">=</span>(<span class="dv">9</span>, <span class="dv">5</span>))</span>
+<span id="cb5-18"><a aria-label="18"></a>ax.plot(taus, qte, label<span class="op">=</span><span class="vs">r"QTE</span><span class="dv">$</span><span class="kw">(</span><span class="ch">\t</span><span class="vs">au</span><span class="kw">)</span><span class="dv">$</span><span class="vs">  </span><span class="kw">(</span><span class="vs">identified</span><span class="kw">)</span><span class="vs">"</span>)</span>
+<span id="cb5-19"><a aria-label="19"></a>ax.plot(taus, q_eff_ri, ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="vs">r"quantiles of </span><span class="dv">$</span><span class="vs">y</span><span class="kw">(</span><span class="vs">1</span><span class="kw">)</span><span class="vs">-y</span><span class="kw">(</span><span class="vs">0</span><span class="kw">)</span><span class="dv">$</span><span class="vs">, rank invariance"</span>)</span>
+<span id="cb5-20"><a aria-label="20"></a>ax.plot(taus, q_eff_rs, ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="vs">r"quantiles of </span><span class="dv">$</span><span class="vs">y</span><span class="kw">(</span><span class="vs">1</span><span class="kw">)</span><span class="vs">-y</span><span class="kw">(</span><span class="vs">0</span><span class="kw">)</span><span class="dv">$</span><span class="vs">, rank switching"</span>)</span>
+<span id="cb5-21"><a aria-label="21"></a>ax.<span class="bu">set</span>(</span>
+<span id="cb5-22"><a aria-label="22"></a>    xlabel<span class="op">=</span><span class="vs">r"</span><span class="dv">$</span><span class="ch">\t</span><span class="vs">au</span><span class="dv">$</span><span class="vs">"</span>, ylabel<span class="op">=</span><span class="st">"effect"</span>, title<span class="op">=</span><span class="st">"QTE vs quantiles of individual effects"</span></span>
+<span id="cb5-23"><a aria-label="23"></a>)</span>
+<span id="cb5-24"><a aria-label="24"></a>ax.legend()</span>
+<span id="cb5-25"><a aria-label="25"></a>fig.tight_layout()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="heterogeneity_files/figure-revealjs/cell-9-output-1.png" width="842" height="458"></p>
+</figure>
+</div>
+</div>
+</div>
+<div id="717af251" class="cell" data-execution_count="9">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb6-1"><a aria-label="1"></a>show <span class="op">=</span> [<span class="fl">0.1</span>, <span class="fl">0.25</span>, <span class="fl">0.5</span>, <span class="fl">0.75</span>, <span class="fl">0.9</span>]</span>
+<span id="cb6-2"><a aria-label="2"></a>pd.DataFrame(</span>
+<span id="cb6-3"><a aria-label="3"></a>    {</span>
+<span id="cb6-4"><a aria-label="4"></a>        <span class="st">"QTE (identified)"</span>: <span class="fl">0.2</span> <span class="op">+</span> <span class="fl">1.2</span> <span class="op">*</span> np.array(show),</span>
+<span id="cb6-5"><a aria-label="5"></a>        <span class="st">"quantiles of effects, rank invariance"</span>: np.quantile(y1_ri <span class="op">-</span> y0, show),</span>
+<span id="cb6-6"><a aria-label="6"></a>        <span class="st">"quantiles of effects, rank switching"</span>: np.quantile(y1_rs <span class="op">-</span> y0, show),</span>
+<span id="cb6-7"><a aria-label="7"></a>    },</span>
+<span id="cb6-8"><a aria-label="8"></a>    index<span class="op">=</span>pd.Index(show, name<span class="op">=</span><span class="st">"tau"</span>),</span>
+<span id="cb6-9"><a aria-label="9"></a>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="9">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">QTE (identified)</th>
+<th data-quarto-table-cell-role="th">quantiles of effects, rank invariance</th>
+<th data-quarto-table-cell-role="th">quantiles of effects, rank switching</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">tau</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0.10</th>
+<td>0.32</td>
+<td>0.321642</td>
+<td>-1.026116</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">0.25</th>
+<td>0.50</td>
+<td>0.500757</td>
+<td>-0.177553</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0.50</th>
+<td>0.80</td>
+<td>0.801487</td>
+<td>0.797055</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">0.75</th>
+<td>1.10</td>
+<td>1.100426</td>
+<td>1.771106</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">0.90</th>
+<td>1.28</td>
+<td>1.278935</td>
+<td>2.620471</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>Construction: both worlds have identical marginals for <span class="math inline">\(y(0)\)</span> and <span class="math inline">\(y(1)\)</span>, so the QTE (identified from marginals) is <em>exactly the same</em> in both: <span class="math inline">\(QTE(\tau) = 0.2 + 1.2\tau\)</span>. The worlds differ only in the copula:</p>
+<ul>
+<li>Rank invariance: <span class="math inline">\(y(1) = Q_1(U)\)</span>, <span class="math inline">\(y(0) = Q_0(U)\)</span> with the same <span class="math inline">\(U\)</span>. The individual effect is <span class="math inline">\(0.2 + 1.2U\)</span>, its quantiles equal the QTE exactly.</li>
+<li>Rank switching: <span class="math inline">\(y(1)\)</span> uses <span class="math inline">\(V = \Phi(\rho \Phi^{-1}(U) +
+\sqrt{1-\rho^2}Z)\)</span> (Gaussian copula, <span class="math inline">\(\rho = 0.3\)</span>). Individual effects <span class="math inline">\(Q_1(V) - Q_0(U)\)</span> now have a much wider distribution — their quantiles differ substantially from the QTE.</li>
+</ul>
+<p>Key takeaways:</p>
+<ol type="1">
+<li>The QTE is a valid, identified, policy-relevant object (“what happens to the <span class="math inline">\(\tau\)</span>-th quantile of the distribution if everyone is treated?”).</li>
+<li>It is <em>not</em> the effect on the <span class="math inline">\(\tau\)</span>-th type of person. The quantile of individual effects moves around purely with an unobserved dependence assumption, with zero change in anything observable.</li>
+<li>If the research question is about the distribution of gains (e.g.&nbsp;“what fraction of units gain?”), say so explicitly and defend the rank assumption, or report bounds (<span class="citation" data-cites="hsc1997">Heckman et al. (<a href="#/references" role="doc-biblioref" onclick="">1997</a>)</span>).</li>
+</ol>
+<p>Sometimes the QTE sign pattern itself is informative: if <span class="math inline">\(QTE(\tau) &gt; 0\)</span> for all <span class="math inline">\(\tau\)</span> then <span class="math inline">\(y(1)\)</span> first-order stochastically dominates <span class="math inline">\(y(0)\)</span>; a sign change at the median means spread effects. But “the median unit gains 0.8” is not implied.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section></section>
+<section>
+<section id="distributional-and-quantile-effects-in-did" class="title-slide slide level1 center">
+<h1>Distributional and Quantile Effects in DiD</h1>
+
+</section>
+<section id="distributional-did-changes-in-changes-vs.-distributional-pt" class="slide level2">
+<h2>Distributional DiD: Changes-in-Changes vs.&nbsp;Distributional PT</h2>
+<ul>
+<li>Goal: identify the counterfactual <strong>level</strong> CDF <span class="math inline">\(F_{y_t(0) \mid G=g}\)</span> (and level <span class="math inline">\(QTT(\tau)\)</span>)</li>
+<li><strong>Changes-in-Changes</strong> (<span class="citation" data-cites="ai2006">Athey and Imbens (<a href="#/references" role="doc-biblioref" onclick="">2006</a>)</span>):
+<ul>
+<li>Nonseparable model <span class="math inline">\(y_{it}(0) = h(U_i, t)\)</span> (<span class="math inline">\(h\)</span> monotone in <span class="math inline">\(U_i\)</span>), <span class="math inline">\(U_i \mid G_i\)</span> stationary over time</li>
+<li>Scale-invariant (levels vs.&nbsp;logs); works even in <strong>repeated cross-sections</strong></li>
+</ul></li>
+<li><strong>Distributional PT + Copula Stability</strong> (<span class="citation" data-cites="cl2019">Callaway and Li (<a href="#/references" role="doc-biblioref" onclick="">2019</a>)</span>):
+<ul>
+<li>Distributional PT (<span class="math inline">\(\Delta y_{it}(0) \indep G_i \mid X_i\)</span>) identifies only the CDF of <strong>changes</strong> <span class="math inline">\(\Delta y_t(0)\)</span></li>
+<li>To recover <strong>levels</strong> <span class="math inline">\(y_t(0) = y_{g-1} + \Delta y_t(0)\)</span>, assume treated share controls’ copula of <span class="math inline">\((y_{g-1}, \Delta y_t(0))\)</span> (needs <strong>panel data</strong>)</li>
+</ul></li>
+</ul>
+<aside class="notes">
+<p>Both <span class="citation" data-cites="ai2006">Athey and Imbens (<a href="#/references" role="doc-biblioref" onclick="">2006</a>)</span> and <span class="citation" data-cites="cl2019">Callaway and Li (<a href="#/references" role="doc-biblioref" onclick="">2019</a>)</span> aim to identify the counterfactual <em>level</em> distribution <span class="math inline">\(F_{y_t(0) \mid G=g}\)</span>—and hence the level Quantile Treatment Effect on the Treated, <span class="math inline">\(QTT(\tau) = Q_{y_t(1)\mid G=g}(\tau) - Q_{y_t(0)\mid G=g}(\tau)\)</span>—but they make different structural assumptions and have different data requirements:</p>
+<ol type="1">
+<li><strong>Changes-in-Changes (<span class="citation" data-cites="ai2006">Athey and Imbens (<a href="#/references" role="doc-biblioref" onclick="">2006</a>)</span>)</strong> assumes <span class="math inline">\(y_{it}(0) = h(U_i, t)\)</span> where <span class="math inline">\(h(\cdot, t)\)</span> is strictly increasing and the distribution of the scalar unobservable <span class="math inline">\(U_i\)</span> within each group does not change over time. Because it does not rely on an additive difference <span class="math inline">\(y_t - y_{g-1}\)</span>, it is invariant to monotone transformations (e.g., levels vs.&nbsp;logs) and does <em>not</em> require tracking the same individuals across periods (it works in repeated cross-sections).</li>
+<li><strong>Callaway &amp; Li (<span class="citation" data-cites="cl2019">Callaway and Li (<a href="#/references" role="doc-biblioref" onclick="">2019</a>)</span>)</strong> keep the additive DiD structure via <strong>Distributional Parallel Trends</strong> (<span class="math inline">\(\Delta y_{it}(0) \indep G_i \mid X_i\)</span>). By itself, Distributional PT only identifies the counterfactual distribution of <em>changes</em> <span class="math inline">\(\Delta y(0)\)</span> (and hence change-QTEs). To reconstruct <em>levels</em> <span class="math inline">\(y_t(0) = y_{g-1} + \Delta y(0)\)</span>, you need to know how <span class="math inline">\(\Delta y(0)\)</span> co-moves with the baseline level <span class="math inline">\(y_{g-1}\)</span>—their copula. Panel data <em>observes</em> this copula among controls; <span class="citation" data-cites="cl2019">Callaway and Li (<a href="#/references" role="doc-biblioref" onclick="">2019</a>)</span> assume the treated share the controls’ copula (<strong>copula stability</strong>).</li>
+</ol>
+<p>Keep in mind that even <span class="math inline">\(QTT(\tau)\)</span> is still a difference of <em>marginal</em> quantiles for the treated group—identifying quantiles of individual effects <span class="math inline">\(y_t(1) - y_t(0)\)</span> still requires rank invariance between <span class="math inline">\(y_t(1)\)</span> and <span class="math inline">\(y_t(0)\)</span>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="real-data-distributional-effects-of-minimum-wages" class="slide level2">
+<h2>Real Data: Distributional Effects of Minimum Wages</h2>
+<ul>
+<li><code>mpdta</code> (<span class="citation" data-cites="callaway2021">Callaway and Sant’Anna (<a href="#/references" role="doc-biblioref" onclick="">2021</a>)</span>): 500 US counties, 2003–2007; log teen employment <code>lemp</code></li>
+<li>Change in log teen employment 2003 <span class="math inline">\(\to\)</span> 2007, cohort 2004 (20 counties) vs never-treated (309 counties)</li>
+<li>Change-QTE with bootstrap bands; mean DiD for comparison</li>
+</ul>
+<div id="5b4a4b35" class="cell" data-execution_count="10">
+<details class="code-fold">
+<summary>load mpdta.csv</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a><span class="im">from</span> pathlib <span class="im">import</span> Path</span>
+<span id="cb7-2"><a aria-label="2"></a><span class="im">import</span> urllib.request</span>
+<span id="cb7-3"><a aria-label="3"></a></span>
+<span id="cb7-4"><a aria-label="4"></a><span class="cf">if</span> <span class="kw">not</span> Path(<span class="st">"data/mpdta.csv"</span>).exists():</span>
+<span id="cb7-5"><a aria-label="5"></a>    urllib.request.urlretrieve(</span>
+<span id="cb7-6"><a aria-label="6"></a>        <span class="st">"https://raw.githubusercontent.com/d2cml-ai/csdid/main/data/mpdta.csv"</span>,</span>
+<span id="cb7-7"><a aria-label="7"></a>        <span class="st">"data/mpdta.csv"</span>,</span>
+<span id="cb7-8"><a aria-label="8"></a>    )</span>
+<span id="cb7-9"><a aria-label="9"></a></span>
+<span id="cb7-10"><a aria-label="10"></a>mp <span class="op">=</span> pd.read_csv(<span class="st">"data/mpdta.csv"</span>).rename(</span>
+<span id="cb7-11"><a aria-label="11"></a>    columns<span class="op">=</span>{<span class="st">"countyreal"</span>: <span class="st">"county"</span>, <span class="st">"first.treat"</span>: <span class="st">"first_treat"</span>}</span>
+<span id="cb7-12"><a aria-label="12"></a>)</span>
+<span id="cb7-13"><a aria-label="13"></a>mp[<span class="st">"county"</span>] <span class="op">=</span> mp[<span class="st">"county"</span>].astype(<span class="bu">int</span>)</span>
+<span id="cb7-14"><a aria-label="14"></a>wide <span class="op">=</span> mp.pivot(index<span class="op">=</span><span class="st">"county"</span>, columns<span class="op">=</span><span class="st">"year"</span>, values<span class="op">=</span><span class="st">"lemp"</span>)</span>
+<span id="cb7-15"><a aria-label="15"></a>ft <span class="op">=</span> mp.groupby(<span class="st">"county"</span>)[<span class="st">"first_treat"</span>].first()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="real-data-minimum-wages-plot" class="slide level2">
+<h2>Real Data: Minimum Wages (Plot)</h2>
+<div id="53a38356" class="cell" data-execution_count="11">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="heterogeneity_files/figure-revealjs/cell-12-output-1.png" width="877" height="458"></p>
+</figure>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>Interpretation. The mean effect for cohort 2004 over 2003–2007 is about <span class="math inline">\(-0.10\)</span> log points. The change-QTE shows <em>where</em> in the distribution of county employment changes the decline happens: if the curve is roughly flat, the treatment shifted the whole distribution; if it slopes, the effect is concentrated among counties that would have had high (or low) growth.</p>
+<p>With only 20 treated counties the bands are wide, especially in the tails — this is honest uncertainty, not a defect of the method. Bootstrap resamples counties within group.</p>
+<p>Assumption status: this figure needs distributional PT for the 2003–2007 change between cohort-2004 and never-treated counties — stronger than mean PT. Comparing pre-period changes across cohorts serves as a useful diagnostic.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="real-data-oregon-health-insurance-experiment" class="slide level2">
+<h2>Real Data: Oregon Health Insurance Experiment</h2>
+<ul>
+<li><span class="citation" data-cites="finkelstein2012oregon">Finkelstein et al. (<a href="#/references" role="doc-biblioref" onclick="">2012</a>)</span>, <span class="citation" data-cites="finkelstein2012data">Finkelstein and Baicker (<a href="#/references" role="doc-biblioref" onclick="">2012</a>)</span>: Medicaid lottery (<code>data/replication/ohie_analysis.csv</code>)</li>
+<li>Weighted OLS controlling for lottery household size <code>numhh</code> (HC3 SEs):</li>
+</ul>
+<div id="933720cc" class="cell" data-execution_count="12">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a>ohie <span class="op">=</span> pd.read_csv(<span class="st">"data/replication/ohie_analysis.csv"</span>)</span>
+<span id="cb8-2"><a aria-label="2"></a>ohie[<span class="st">"numhh"</span>] <span class="op">=</span> ohie[<span class="st">"numhh"</span>].astype(<span class="bu">int</span>)</span>
+<span id="cb8-3"><a aria-label="3"></a></span>
+<span id="cb8-4"><a aria-label="4"></a>ate_rows <span class="op">=</span> []</span>
+<span id="cb8-5"><a aria-label="5"></a><span class="cf">for</span> col, label <span class="kw">in</span> [</span>
+<span id="cb8-6"><a aria-label="6"></a>    (<span class="st">"doc_num"</span>, <span class="st">"Outpatient visits (doc_num)"</span>),</span>
+<span id="cb8-7"><a aria-label="7"></a>    (<span class="st">"doc_any"</span>, <span class="st">"Any doctor visit (doc_any)"</span>),</span>
+<span id="cb8-8"><a aria-label="8"></a>    (<span class="st">"any_oop"</span>, <span class="st">"Any out-of-pocket spending (any_oop)"</span>),</span>
+<span id="cb8-9"><a aria-label="9"></a>    (<span class="st">"catastrophic"</span>, <span class="st">"Catastrophic spending (catastrophic)"</span>),</span>
+<span id="cb8-10"><a aria-label="10"></a>]:</span>
+<span id="cb8-11"><a aria-label="11"></a>    sub <span class="op">=</span> ohie.dropna(subset<span class="op">=</span>[col, <span class="st">"treatment"</span>, <span class="st">"numhh"</span>, <span class="st">"weight"</span>])</span>
+<span id="cb8-12"><a aria-label="12"></a>    fit <span class="op">=</span> smf.wls(<span class="ss">f"</span><span class="sc">{</span>col<span class="sc">}</span><span class="ss"> ~ treatment + C(numhh)"</span>, data<span class="op">=</span>sub, weights<span class="op">=</span>sub[<span class="st">"weight"</span>]).fit(cov_type<span class="op">=</span><span class="st">"HC3"</span>)</span>
+<span id="cb8-13"><a aria-label="13"></a>    ate_rows.append({<span class="st">"Outcome"</span>: label, <span class="st">"ATE"</span>: fit.params[<span class="st">"treatment"</span>], <span class="st">"SE"</span>: fit.bse[<span class="st">"treatment"</span>]})</span>
+<span id="cb8-14"><a aria-label="14"></a>pd.DataFrame(ate_rows).set_index(<span class="st">"Outcome"</span>).<span class="bu">round</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="12">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ATE</th>
+<th data-quarto-table-cell-role="th">SE</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Outcome</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Outpatient visits (doc_num)</th>
+<td>0.2434</td>
+<td>0.4252</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Any doctor visit (doc_any)</th>
+<td>0.0400</td>
+<td>0.0096</td>
+</tr>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Any out-of-pocket spending (any_oop)</th>
+<td>-0.0370</td>
+<td>0.0099</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Catastrophic spending (catastrophic)</th>
+<td>-0.0108</td>
+<td>0.0046</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>Look at the contrast between the mean effect on <code>doc_num</code> and the binary/financial-strain outcomes: - The ATE on <code>doc_num</code> (<span class="math inline">\(+0.24\)</span>, <span class="math inline">\(\text{SE} = 0.43\)</span>) is noisy and statistically insignificant because <code>doc_num</code> has an extreme right tail (median 2, max 652). - By contrast, the extensive margin (<code>doc_any</code>: <span class="math inline">\(+4.0\)</span> pp) and the financial-strain outcomes (<code>any_oop</code>: <span class="math inline">\(-3.7\)</span> pp; <code>catastrophic</code>: <span class="math inline">\(-1.1\)</span> pp, a ~24% reduction relative to the 4.6% baseline) are precisely estimated. The next slide shows the full DTE and QTE curves for <code>doc_num</code>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="real-data-ohie-distributional-quantile-effects" class="slide level2">
+<h2>Real Data: OHIE Distributional &amp; Quantile Effects</h2>
+<div id="b3a9f2f7" class="cell" data-execution_count="13">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-label="1"></a>sub_o <span class="op">=</span> ohie.dropna(subset<span class="op">=</span>[<span class="st">"doc_num"</span>, <span class="st">"treatment"</span>, <span class="st">"numhh"</span>, <span class="st">"weight"</span>]).copy()</span>
+<span id="cb9-2"><a aria-label="2"></a>ys <span class="op">=</span> np.arange(<span class="dv">0</span>, <span class="dv">16</span>)</span>
+<span id="cb9-3"><a aria-label="3"></a>dte_o <span class="op">=</span> []</span>
+<span id="cb9-4"><a aria-label="4"></a><span class="cf">for</span> y0 <span class="kw">in</span> ys:</span>
+<span id="cb9-5"><a aria-label="5"></a>    sub_o[<span class="st">"ind"</span>] <span class="op">=</span> (sub_o[<span class="st">"doc_num"</span>] <span class="op">&lt;=</span> y0).astype(<span class="bu">float</span>)</span>
+<span id="cb9-6"><a aria-label="6"></a>    fit <span class="op">=</span> smf.wls(<span class="st">"ind ~ treatment + C(numhh)"</span>, data<span class="op">=</span>sub_o, weights<span class="op">=</span>sub_o[<span class="st">"weight"</span>]).fit(cov_type<span class="op">=</span><span class="st">"HC3"</span>)</span>
+<span id="cb9-7"><a aria-label="7"></a>    dte_o.append({<span class="st">"y"</span>: y0, <span class="st">"dte"</span>: fit.params[<span class="st">"treatment"</span>], <span class="st">"se"</span>: fit.bse[<span class="st">"treatment"</span>]})</span>
+<span id="cb9-8"><a aria-label="8"></a>df_o <span class="op">=</span> pd.DataFrame(dte_o)</span>
+<span id="cb9-9"><a aria-label="9"></a></span>
+<span id="cb9-10"><a aria-label="10"></a><span class="co"># IPW-weighted jittered QTE (adjusting for P(T=1 | numhh))</span></span>
+<span id="cb9-11"><a aria-label="11"></a>rng_o <span class="op">=</span> np.random.default_rng(<span class="dv">123</span>)</span>
+<span id="cb9-12"><a aria-label="12"></a>p_h <span class="op">=</span> sub_o.groupby(<span class="st">"numhh"</span>)[<span class="st">"treatment"</span>].transform(<span class="st">"mean"</span>)</span>
+<span id="cb9-13"><a aria-label="13"></a>w_ipw <span class="op">=</span> (sub_o[<span class="st">"weight"</span>] <span class="op">*</span> np.where(sub_o[<span class="st">"treatment"</span>] <span class="op">==</span> <span class="dv">1</span>, <span class="fl">1.0</span> <span class="op">/</span> p_h, <span class="fl">1.0</span> <span class="op">/</span> (<span class="fl">1.0</span> <span class="op">-</span> p_h))).to_numpy()</span>
+<span id="cb9-14"><a aria-label="14"></a>t_o <span class="op">=</span> sub_o[<span class="st">"treatment"</span>].to_numpy()</span>
+<span id="cb9-15"><a aria-label="15"></a>y_oj <span class="op">=</span> sub_o[<span class="st">"doc_num"</span>].to_numpy() <span class="op">+</span> rng_o.uniform(<span class="op">-</span><span class="fl">0.5</span>, <span class="fl">0.5</span>, size<span class="op">=</span><span class="bu">len</span>(sub_o))</span>
+<span id="cb9-16"><a aria-label="16"></a></span>
+<span id="cb9-17"><a aria-label="17"></a><span class="kw">def</span> wquantile(vals, weights, taus):</span>
+<span id="cb9-18"><a aria-label="18"></a>    order <span class="op">=</span> np.argsort(vals)</span>
+<span id="cb9-19"><a aria-label="19"></a>    v, w <span class="op">=</span> vals[order], weights[order]</span>
+<span id="cb9-20"><a aria-label="20"></a>    <span class="cf">return</span> np.interp(taus, np.cumsum(w) <span class="op">/</span> np.<span class="bu">sum</span>(w), v)</span>
+<span id="cb9-21"><a aria-label="21"></a></span>
+<span id="cb9-22"><a aria-label="22"></a>taus_o <span class="op">=</span> np.linspace(<span class="fl">0.1</span>, <span class="fl">0.95</span>, <span class="dv">18</span>)</span>
+<span id="cb9-23"><a aria-label="23"></a>qte_o <span class="op">=</span> wquantile(y_oj[t_o <span class="op">==</span> <span class="dv">1</span>], w_ipw[t_o <span class="op">==</span> <span class="dv">1</span>], taus_o) <span class="op">-</span> wquantile(y_oj[t_o <span class="op">==</span> <span class="dv">0</span>], w_ipw[t_o <span class="op">==</span> <span class="dv">0</span>], taus_o)</span>
+<span id="cb9-24"><a aria-label="24"></a>boot_o <span class="op">=</span> np.zeros((<span class="dv">200</span>, <span class="bu">len</span>(taus_o)))</span>
+<span id="cb9-25"><a aria-label="25"></a><span class="cf">for</span> b <span class="kw">in</span> <span class="bu">range</span>(<span class="dv">200</span>):</span>
+<span id="cb9-26"><a aria-label="26"></a>    idx <span class="op">=</span> rng_o.integers(<span class="dv">0</span>, <span class="bu">len</span>(y_oj), <span class="bu">len</span>(y_oj))</span>
+<span id="cb9-27"><a aria-label="27"></a>    yb, tb, wb <span class="op">=</span> y_oj[idx], t_o[idx], w_ipw[idx]</span>
+<span id="cb9-28"><a aria-label="28"></a>    boot_o[b] <span class="op">=</span> wquantile(yb[tb <span class="op">==</span> <span class="dv">1</span>], wb[tb <span class="op">==</span> <span class="dv">1</span>], taus_o) <span class="op">-</span> wquantile(yb[tb <span class="op">==</span> <span class="dv">0</span>], wb[tb <span class="op">==</span> <span class="dv">0</span>], taus_o)</span>
+<span id="cb9-29"><a aria-label="29"></a>lo_o, hi_o <span class="op">=</span> np.quantile(boot_o, [<span class="fl">0.025</span>, <span class="fl">0.975</span>], axis<span class="op">=</span><span class="dv">0</span>)</span>
+<span id="cb9-30"><a aria-label="30"></a>ate_doc <span class="op">=</span> ate_rows[<span class="dv">0</span>][<span class="st">"ATE"</span>]</span>
+<span id="cb9-31"><a aria-label="31"></a></span>
+<span id="cb9-32"><a aria-label="32"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">1</span>, <span class="dv">2</span>, figsize<span class="op">=</span>(<span class="dv">13</span>, <span class="dv">5</span>))</span>
+<span id="cb9-33"><a aria-label="33"></a>ax[<span class="dv">0</span>].plot(df_o[<span class="st">"y"</span>], df_o[<span class="st">"dte"</span>], <span class="st">"o-"</span>, label<span class="op">=</span><span class="vs">r"</span><span class="dv">$\w</span><span class="vs">idehat{DTE}</span><span class="kw">(</span><span class="vs">y</span><span class="kw">)</span><span class="vs"> = </span><span class="er">\</span><span class="vs">hat{F}_1</span><span class="kw">(</span><span class="vs">y</span><span class="kw">)</span><span class="vs"> - </span><span class="er">\</span><span class="vs">hat{F}_0</span><span class="kw">(</span><span class="vs">y</span><span class="kw">)</span><span class="dv">$</span><span class="vs">"</span>)</span>
+<span id="cb9-34"><a aria-label="34"></a>ax[<span class="dv">0</span>].fill_between(df_o[<span class="st">"y"</span>], df_o[<span class="st">"dte"</span>] <span class="op">-</span> <span class="fl">1.96</span> <span class="op">*</span> df_o[<span class="st">"se"</span>], df_o[<span class="st">"dte"</span>] <span class="op">+</span> <span class="fl">1.96</span> <span class="op">*</span> df_o[<span class="st">"se"</span>], alpha<span class="op">=</span><span class="fl">0.25</span>, label<span class="op">=</span><span class="st">"95% HC3 CI"</span>)</span>
+<span id="cb9-35"><a aria-label="35"></a>ax[<span class="dv">0</span>].axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"gray"</span>, lw<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb9-36"><a aria-label="36"></a>ax[<span class="dv">0</span>].<span class="bu">set</span>(xlabel<span class="op">=</span><span class="st">"doctor visits $y$"</span>, ylabel<span class="op">=</span><span class="vs">r"</span><span class="dv">$</span><span class="vs">F_1</span><span class="kw">(</span><span class="vs">y</span><span class="kw">)</span><span class="vs"> - F_0</span><span class="kw">(</span><span class="vs">y</span><span class="kw">)</span><span class="dv">$</span><span class="vs">"</span>, title<span class="op">=</span><span class="st">"OHIE: DTE on doctor visits"</span>)</span>
+<span id="cb9-37"><a aria-label="37"></a>ax[<span class="dv">0</span>].legend()</span>
+<span id="cb9-38"><a aria-label="38"></a></span>
+<span id="cb9-39"><a aria-label="39"></a>ax[<span class="dv">1</span>].plot(taus_o, qte_o, <span class="st">"o-"</span>, label<span class="op">=</span><span class="st">"QTE (jittered, IPW)"</span>)</span>
+<span id="cb9-40"><a aria-label="40"></a>ax[<span class="dv">1</span>].fill_between(taus_o, lo_o, hi_o, alpha<span class="op">=</span><span class="fl">0.25</span>, label<span class="op">=</span><span class="st">"95% bootstrap band"</span>)</span>
+<span id="cb9-41"><a aria-label="41"></a>ax[<span class="dv">1</span>].axhline(ate_doc, color<span class="op">=</span><span class="st">"C3"</span>, ls<span class="op">=</span><span class="st">"--"</span>, label<span class="op">=</span><span class="ss">f"ATE = </span><span class="sc">{</span>ate_doc<span class="sc">:.2f}</span><span class="ss">"</span>)</span>
+<span id="cb9-42"><a aria-label="42"></a>ax[<span class="dv">1</span>].axhline(<span class="dv">0</span>, color<span class="op">=</span><span class="st">"gray"</span>, lw<span class="op">=</span><span class="dv">1</span>)</span>
+<span id="cb9-43"><a aria-label="43"></a>ax[<span class="dv">1</span>].<span class="bu">set</span>(xlabel<span class="op">=</span><span class="vs">r"</span><span class="dv">$</span><span class="ch">\t</span><span class="vs">au</span><span class="dv">$</span><span class="vs">"</span>, ylabel<span class="op">=</span><span class="vs">r"</span><span class="dv">$</span><span class="vs">Q_1</span><span class="kw">(</span><span class="ch">\t</span><span class="vs">au</span><span class="kw">)</span><span class="vs"> - Q_0</span><span class="kw">(</span><span class="ch">\t</span><span class="vs">au</span><span class="kw">)</span><span class="dv">$</span><span class="vs">"</span>, title<span class="op">=</span><span class="st">"OHIE: QTE on doctor visits"</span>)</span>
+<span id="cb9-44"><a aria-label="44"></a>ax[<span class="dv">1</span>].legend()</span>
+<span id="cb9-45"><a aria-label="45"></a>fig.tight_layout()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+
+<aside class="notes">
+<p>Even though the ATE on <code>doc_num</code> (<span class="math inline">\(+0.24\)</span>, <span class="math inline">\(\text{SE}=0.43\)</span>) is noisy and statistically insignificant, both distributional views show clear, statistically significant increases in utilization: - <strong>Left (<span class="math inline">\(DTE(y)\)</span>):</strong> <span class="math inline">\(F_1(y) - F_0(y) &lt; 0\)</span> across <span class="math inline">\(y = 0, \dots, 15\)</span>, starting with a <span class="math inline">\(4.0\)</span> pp drop at <span class="math inline">\(y = 0\)</span>. - <strong>Right (<span class="math inline">\(QTE(\tau)\)</span>):</strong> jittering <code>doc_num</code> by <span class="math inline">\(U(-0.5, 0.5)\)</span> smooths the integer counts (Machado &amp; Santos Silva 2005) and uses IPW for <code>numhh</code> plus survey weights. Unlike the noisy mean, quantiles across <span class="math inline">\(\tau \in [0.25, 0.85]\)</span> show statistically significant gains from <span class="math inline">\(+0.1\)</span> visits at <span class="math inline">\(\tau = 0.25\)</span> up to <span class="math inline">\(+1.5\)</span> visits at <span class="math inline">\(\tau = 0.85\)</span>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="real-data-ohie-distributional-quantile-effects-output" class="slide level2 output-location-slide"><h2>Real Data: OHIE Distributional &amp; Quantile Effects</h2><div class="cell output-location-slide" data-execution_count="13">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="heterogeneity_files/figure-revealjs/cell-14-output-1.png" width="1226" height="458"></p>
+</figure>
+</div>
+</div>
+</div></section><section id="real-data-pkh-and-birthweight" class="slide level2">
+<h2>Real Data: PKH and Birthweight</h2>
+<ul>
+<li>Indonesia’s Program Keluarga Harapan <span class="citation" data-cites="alatas2011">Alatas et al. (<a href="#/references" role="doc-biblioref" onclick="">2011</a>)</span>, <span class="citation" data-cites="triyana2016">Triyana (<a href="#/references" role="doc-biblioref" onclick="">2016</a>)</span> (RCT; also in <a href="./conditionaleffect.html">conditionaleffect.qmd</a>)</li>
+<li>ATE (cluster-robust SEs at <code>Location_ID</code>), plus <strong>DTE</strong> and jittered <strong>QTE</strong></li>
+</ul>
+<div id="e3348f96" class="cell" data-execution_count="14">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb10-1"><a aria-label="1"></a>url <span class="op">=</span> <span class="st">"https://datascience.quantecon.org/assets/data/Triyana_2016_price_women_clean.csv"</span></span>
+<span id="cb10-2"><a aria-label="2"></a>pkh <span class="op">=</span> pd.read_csv(url, usecols<span class="op">=</span>[<span class="st">"bw"</span>, <span class="st">"bw_low"</span>, <span class="st">"pkh_kec_ever"</span>, <span class="st">"Location_ID"</span>]).dropna()</span>
+<span id="cb10-3"><a aria-label="3"></a>bw <span class="op">=</span> pkh[<span class="st">"bw"</span>].to_numpy()</span>
+<span id="cb10-4"><a aria-label="4"></a>d_pkh <span class="op">=</span> pkh[<span class="st">"pkh_kec_ever"</span>].to_numpy().astype(<span class="bu">int</span>)</span>
+<span id="cb10-5"><a aria-label="5"></a>cl_pkh <span class="op">=</span> pkh[<span class="st">"Location_ID"</span>].to_numpy()</span>
+<span id="cb10-6"><a aria-label="6"></a></span>
+<span id="cb10-7"><a aria-label="7"></a>pkh_ate <span class="op">=</span> []</span>
+<span id="cb10-8"><a aria-label="8"></a><span class="cf">for</span> col, label <span class="kw">in</span> [(<span class="st">"bw"</span>, <span class="st">"Birthweight (grams)"</span>), (<span class="st">"bw_low"</span>, <span class="st">"Low birthweight (bw &lt; 2500g)"</span>)]:</span>
+<span id="cb10-9"><a aria-label="9"></a>    fit <span class="op">=</span> smf.ols(<span class="ss">f"</span><span class="sc">{</span>col<span class="sc">}</span><span class="ss"> ~ pkh_kec_ever"</span>, data<span class="op">=</span>pkh).fit(cov_type<span class="op">=</span><span class="st">"cluster"</span>, cov_kwds<span class="op">=</span>{<span class="st">"groups"</span>: cl_pkh})</span>
+<span id="cb10-10"><a aria-label="10"></a>    pkh_ate.append({<span class="st">"Outcome"</span>: label, <span class="st">"ATE"</span>: fit.params[<span class="st">"pkh_kec_ever"</span>], <span class="st">"SE"</span>: fit.bse[<span class="st">"pkh_kec_ever"</span>]})</span>
+<span id="cb10-11"><a aria-label="11"></a>pd.DataFrame(pkh_ate).set_index(<span class="st">"Outcome"</span>).<span class="bu">round</span>(<span class="dv">4</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-display" data-execution_count="14">
+<div>
+<style scoped="">
+    .dataframe tbody tr th:only-of-type {
+        vertical-align: middle;
+    }
+
+    .dataframe tbody tr th {
+        vertical-align: top;
+    }
+
+    .dataframe thead th {
+        text-align: right;
+    }
+</style>
+
+<table class="dataframe caption-top" data-border="1">
+<thead>
+<tr class="header" style="text-align: right;">
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th">ATE</th>
+<th data-quarto-table-cell-role="th">SE</th>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Outcome</th>
+<th data-quarto-table-cell-role="th"></th>
+<th data-quarto-table-cell-role="th"></th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<th data-quarto-table-cell-role="th">Birthweight (grams)</th>
+<td>-14.8992</td>
+<td>24.6304</td>
+</tr>
+<tr class="even">
+<th data-quarto-table-cell-role="th">Low birthweight (bw &lt; 2500g)</th>
+<td>0.0205</td>
+<td>0.0115</td>
+</tr>
+</tbody>
+</table>
+
+</div>
+</div>
+</div>
+</section>
+<section id="real-data-pkh-distributional-quantile-effects" class="slide level2">
+<h2>Real Data: PKH Distributional &amp; Quantile Effects</h2>
+<div id="197935c6" class="cell" data-execution_count="15">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="heterogeneity_files/figure-revealjs/cell-16-output-1.png" width="1226" height="458"></p>
+</figure>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>In PKH, the estimated ATE on birthweight is <span class="math inline">\(-14.9\text{g}\)</span> (<span class="math inline">\(\text{SE} = 24.6\text{g}\)</span>) and <span class="math inline">\(+2.1\)</span> pp on low birthweight (<span class="math inline">\(\text{SE} = 1.2\)</span> pp)—neither statistically significant.</p>
+<p>Why jitter <code>bw</code> by <span class="math inline">\(U(-50, 50)\)</span> in the right-hand QTE plot? Birthweight in this survey is heavily heaped at round numbers (781 observations at exactly 3000g, 638 at 3500g, etc.). Without jittering, raw empirical quantiles have flat spots where bootstrap confidence bands collapse to zero width. Jittering smooths out the 100g heaping while preserving the distribution, giving well-behaved cluster-bootstrap bands. Both the <span class="math inline">\(DTE(y)\)</span> and <span class="math inline">\(QTE(\tau)\)</span> curves confirm there is no detectable shift anywhere in the birthweight distribution.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="sources-and-further-reading" class="slide level2">
+<h2>Sources and Further Reading</h2>
+<ul>
+<li>Generic ML for heterogeneous effects: <span class="citation" data-cites="cddf2023">Chernozhukov et al. (<a href="#/references" role="doc-biblioref" onclick="">2025</a>)</span>, <span class="citation" data-cites="imai2022">Imai and Li (<a href="#/references" role="doc-biblioref" onclick="">2022</a>)</span>, <span class="citation" data-cites="wagerathey2018">Wager and Athey (<a href="#/references" role="doc-biblioref" onclick="">2018</a>)</span>, <span class="citation" data-cites="atw2019">Athey et al. (<a href="#/references" role="doc-biblioref" onclick="">2019</a>)</span>, <span class="citation" data-cites="nw2021">Nie and Wager (<a href="#/references" role="doc-biblioref" onclick="">2021</a>)</span>, <span class="citation" data-cites="kennedy2023">Kennedy (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span></li>
+<li>Distributional and quantile effects: <span class="citation" data-cites="firpo2007">Firpo (<a href="#/references" role="doc-biblioref" onclick="">2007</a>)</span>, <span class="citation" data-cites="ffl2009">Firpo et al. (<a href="#/references" role="doc-biblioref" onclick="">2009</a>)</span>, <span class="citation" data-cites="cfm2013">Chernozhukov, Fernández-Val, and Melly (<a href="#/references" role="doc-biblioref" onclick="">2013</a>)</span>, <span class="citation" data-cites="cfvw2024">Chernozhukov et al. (<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span>, <span class="citation" data-cites="kb1978">Koenker and Bassett (<a href="#/references" role="doc-biblioref" onclick="">1978</a>)</span>, <span class="citation" data-cites="hsc1997">Heckman et al. (<a href="#/references" role="doc-biblioref" onclick="">1997</a>)</span>, <span class="citation" data-cites="bgh2006">Bitler et al. (<a href="#/references" role="doc-biblioref" onclick="">2006</a>)</span></li>
+<li>DiD with heterogeneity: <span class="citation" data-cites="callaway2021">Callaway and Sant’Anna (<a href="#/references" role="doc-biblioref" onclick="">2021</a>)</span>, <span class="citation" data-cites="goodmanbacon2021">Goodman-Bacon (<a href="#/references" role="doc-biblioref" onclick="">2021</a>)</span>, <span class="citation" data-cites="sun2021">Sun and Abraham (<a href="#/references" role="doc-biblioref" onclick="">2021</a>)</span>, <span class="citation" data-cites="dd2020">Chaisemartin and D’Haultfœuille (<a href="#/references" role="doc-biblioref" onclick="">2020</a>)</span>, <span class="citation" data-cites="roth2023">Roth et al. (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span>, <span class="citation" data-cites="dd2022">Chaisemartin and D’Haultfœuille (<a href="#/references" role="doc-biblioref" onclick="">2022</a>)</span>, <span class="citation" data-cites="dd2023">Chaisemartin and D’Haultfœuille (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span></li>
+<li>Quantile and distributional DiD: <span class="citation" data-cites="ai2006">Athey and Imbens (<a href="#/references" role="doc-biblioref" onclick="">2006</a>)</span>, <span class="citation" data-cites="cl2019">Callaway and Li (<a href="#/references" role="doc-biblioref" onclick="">2019</a>)</span>, <span class="citation" data-cites="cfh2013">Chernozhukov, Fernández-Val, and Hansen (<a href="#/references" role="doc-biblioref" onclick="">2013</a>)</span></li>
+<li>Policy: <span class="citation" data-cites="kt2018">Kitagawa and Tetenov (<a href="#/references" role="doc-biblioref" onclick="">2018</a>)</span>, <span class="citation" data-cites="aw2021">Athey and Wager (<a href="#/references" role="doc-biblioref" onclick="">2021</a>)</span>, <span class="citation" data-cites="imai2023">Imai and Li (<a href="#/references" role="doc-biblioref" onclick="">2023</a>)</span></li>
+</ul>
+<div class="callout callout-note callout-titled callout-style-default">
+<div class="callout-body">
+<div class="callout-title">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<p><strong>Declaration of AI Use</strong></p>
+</div>
+<div class="callout-content">
+<p>These slides (including text, code, simulations, and speaker notes) were drafted and edited with AI assistance under instructor supervision and review.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="references" class="slide level2 smaller scrollable">
+<h2>References</h2>
+
+
+<div id="refs" class="references csl-bib-body hanging-indent" role="list">
+<div id="ref-alatas2011" class="csl-entry" role="listitem">
+Alatas, Vivi, Nur Cahyadi, Elisabeth Ekasari, et al. 2011. <em>Program Keluarga Harapan : Impact Evaluation of Indonesia’s Pilot Household Conditional Cash Transfer Program</em>. World Bank. <a href="http://documents.worldbank.org/curated/en/589171468266179965/Program-Keluarga-Harapan-impact-evaluation-of-Indonesias-Pilot-Household-Conditional-Cash-Transfer-Program">http://documents.worldbank.org/curated/en/589171468266179965/Program-Keluarga-Harapan-impact-evaluation-of-Indonesias-Pilot-Household-Conditional-Cash-Transfer-Program</a>.
+</div>
+<div id="ref-ai2006" class="csl-entry" role="listitem">
+Athey, Susan, and Guido W. Imbens. 2006. <span>“Identification and Inference in Nonlinear Difference-in-Differences Models.”</span> <em>Econometrica</em> 74 (2): 313–30.
+</div>
+<div id="ref-atw2019" class="csl-entry" role="listitem">
+Athey, Susan, Julie Tibshirani, and Stefan Wager. 2019. <span>“Generalized Random Forests.”</span> <em>Annals of Statistics</em> 47 (2): 1148–78.
+</div>
+<div id="ref-aw2021" class="csl-entry" role="listitem">
+Athey, Susan, and Stefan Wager. 2021. <span>“Policy Learning with Observational Data.”</span> <em>Econometrica</em> 89 (1): 133–61.
+</div>
+<div id="ref-bgh2006" class="csl-entry" role="listitem">
+Bitler, Marianne P., Jonah B. Gelbach, and Hilary W. Hoynes. 2006. <span>“What Mean Impacts Miss: Distributional Effects of Welfare Reform Experiments.”</span> <em>American Economic Review</em> 96 (4): 988–1012.
+</div>
+<div id="ref-cl2019" class="csl-entry" role="listitem">
+Callaway, Brantly, and Tong Li. 2019. <span>“Quantile Treatment Effects in Difference in Differences Models with Panel Data.”</span> <em>Quantitative Economics</em> 10 (4): 1579–618.
+</div>
+<div id="ref-callaway2021" class="csl-entry" role="listitem">
+Callaway, Brantly, and Pedro H. C. Sant’Anna. 2021. <span>“Difference-in-Differences with Multiple Time Periods.”</span> <em>Journal of Econometrics</em> 225 (2): 200–230. https://doi.org/<a href="https://doi.org/10.1016/j.jeconom.2020.12.001">https://doi.org/10.1016/j.jeconom.2020.12.001</a>.
+</div>
+<div id="ref-dd2023" class="csl-entry" role="listitem">
+Chaisemartin, C de, and X D’Haultfœuille. 2023. <em>Credible Answers to Hard Questions: Differences-in-Differences for Natural Experiments</em>. <a href="https://dx.doi.org/10.2139/ssrn.4487202">https://dx.doi.org/10.2139/ssrn.4487202</a>.
+</div>
+<div id="ref-dd2020" class="csl-entry" role="listitem">
+Chaisemartin, Clément de, and Xavier D’Haultfœuille. 2020. <span>“Two-Way Fixed Effects Estimators with Heterogeneous Treatment Effects.”</span> <em>American Economic Review</em> 110 (9): 2964–96. <a href="https://doi.org/10.1257/aer.20181169">https://doi.org/10.1257/aer.20181169</a>.
+</div>
+<div id="ref-dd2022" class="csl-entry" role="listitem">
+Chaisemartin, Clément de, and Xavier D’Haultfœuille. 2022. <span>“<span class="nocase">Two-way fixed effects and differences-in-differences with heterogeneous treatment effects: a survey</span>.”</span> <em>The Econometrics Journal</em> 26 (3): C1–30. <a href="https://doi.org/10.1093/ectj/utac017">https://doi.org/10.1093/ectj/utac017</a>.
+</div>
+<div id="ref-chernozhukov2018" class="csl-entry" role="listitem">
+Chernozhukov, Victor, Denis Chetverikov, Mert Demirer, et al. 2018. <span>“Double/Debiased Machine Learning for Treatment and Structural Parameters.”</span> <em>The Econometrics Journal</em> 21 (1): C1–68. <a href="https://doi.org/10.1111/ectj.12097">https://doi.org/10.1111/ectj.12097</a>.
+</div>
+<div id="ref-cddf2023" class="csl-entry" role="listitem">
+Chernozhukov, Victor, Mert Demirer, Esther Duflo, and Iván Fernández-Val. 2025. <span>“Fisher–Schultz Lecture: Generic Machine Learning Inference on Heterogeneous Treatment Effects in Randomized Experiments, with an Application to Immunization in India.”</span> <em>Econometrica</em> 93 (4): 1121–64. <a href="https://doi.org/10.3982/ECTA19303">https://doi.org/10.3982/ECTA19303</a>.
+</div>
+<div id="ref-cfh2013" class="csl-entry" role="listitem">
+Chernozhukov, Victor, Iván Fernández-Val, and Christian Hansen. 2013. <span>“Average and Quantile Effects in Nonseparable Panel Models.”</span> <em>Econometrica</em> 81 (2): 535–80.
+</div>
+<div id="ref-cfm2013" class="csl-entry" role="listitem">
+Chernozhukov, Victor, Iván Fernández-Val, and Blaise Melly. 2013. <span>“Inference on Counterfactual Distributions.”</span> <em>Econometrica</em> 81 (6): 2205–68.
+</div>
+<div id="ref-cfvw2024" class="csl-entry" role="listitem">
+Chernozhukov, Victor, Iván Fernández-Val, and Martin Weidner. 2024. <span>“Network and Panel Quantile Effects via Distribution Regression.”</span> <em>Journal of Econometrics</em> 240 (2): 105009.
+</div>
+<div id="ref-finkelstein2012data" class="csl-entry" role="listitem">
+Finkelstein, Amy, and Katherine Baicker. 2012. <em>Oregon Health Insurance Experiment: Public Use Data</em>. Harvard Dataverse. <a href="https://doi.org/10.7910/DVN/SJG1ED">https://doi.org/10.7910/DVN/SJG1ED</a>.
+</div>
+<div id="ref-finkelstein2012oregon" class="csl-entry" role="listitem">
+Finkelstein, Amy, Sarah Taubman, Bill Wright, et al. 2012. <span>“The Oregon Health Insurance Experiment: Evidence from the First Year.”</span> <em>Quarterly Journal of Economics</em> 127 (3): 1057–106. <a href="https://doi.org/10.1093/qje/qjs020">https://doi.org/10.1093/qje/qjs020</a>.
+</div>
+<div id="ref-firpo2007" class="csl-entry" role="listitem">
+Firpo, Sergio. 2007. <span>“Efficient Semiparametric Estimation of Quantile Treatment Effects.”</span> <em>Econometrica</em> 75 (1): 259–76.
+</div>
+<div id="ref-ffl2009" class="csl-entry" role="listitem">
+Firpo, Sergio, Nicole M. Fortin, and Thomas Lemieux. 2009. <span>“Unconditional Quantile Regressions.”</span> <em>Econometrica</em> 77 (3): 953–73. <a href="https://doi.org/10.3982/ECTA6822">https://doi.org/10.3982/ECTA6822</a>.
+</div>
+<div id="ref-goodmanbacon2021" class="csl-entry" role="listitem">
+Goodman-Bacon, Andrew. 2021. <span>“Difference-in-Differences with Variation in Treatment Timing.”</span> <em>Journal of Econometrics</em> 225 (2): 254–77. https://doi.org/<a href="https://doi.org/10.1016/j.jeconom.2021.03.014">https://doi.org/10.1016/j.jeconom.2021.03.014</a>.
+</div>
+<div id="ref-hsc1997" class="csl-entry" role="listitem">
+Heckman, James J., Jeffrey Smith, and Nancy Clements. 1997. <span>“Making the Most Out of Programme Evaluations and Social Experiments: Accounting for Heterogeneity in Programme Impacts.”</span> <em>Review of Economic Studies</em> 64 (4): 487–535.
+</div>
+<div id="ref-imai2022" class="csl-entry" role="listitem">
+Imai, Kosuke, and Michael Lingzhi Li. 2022. <span>“Statistical Inference for Heterogeneous Treatment Effects Discovered by Generic Machine Learning in Randomized Experiments.”</span> <a href="https://api.semanticscholar.org/CorpusID:247762848">https://api.semanticscholar.org/CorpusID:247762848</a>.
+</div>
+<div id="ref-imai2023" class="csl-entry" role="listitem">
+Imai, Kosuke, and Michael Lingzhi Li. 2023. <span>“Experimental Evaluation of Individualized Treatment Rules.”</span> <em>Journal of the American Statistical Association</em> 118 (541): 242–56. <a href="https://doi.org/10.1080/01621459.2021.1923511">https://doi.org/10.1080/01621459.2021.1923511</a>.
+</div>
+<div id="ref-kennedy2023" class="csl-entry" role="listitem">
+Kennedy, Edward H. 2023. <span>“Towards Optimal Doubly Robust Estimation of Heterogeneous Causal Effects.”</span> <em>Electronic Journal of Statistics</em> 17 (2). <a href="https://doi.org/10.1214/23-EJS2157">https://doi.org/10.1214/23-EJS2157</a>.
+</div>
+<div id="ref-kt2018" class="csl-entry" role="listitem">
+Kitagawa, Toru, and Aleksey Tetenov. 2018. <span>“Who Should Be Treated? Empirical Welfare Maximization Methods for Treatment Choice.”</span> <em>Econometrica</em> 86 (2): 591–616.
+</div>
+<div id="ref-kb1978" class="csl-entry" role="listitem">
+Koenker, Roger, and Gilbert Bassett. 1978. <span>“Regression Quantiles.”</span> <em>Econometrica</em> 46 (1): 33–50.
+</div>
+<div id="ref-m2006" class="csl-entry" role="listitem">
+Meinshausen, Nicolai. 2006. <span>“Quantile Regression Forests.”</span> <em>Journal of Machine Learning Research</em> 7: 983–99.
+</div>
+<div id="ref-nw2021" class="csl-entry" role="listitem">
+Nie, Xinkun, and Stefan Wager. 2021. <span>“Quasi-Oracle Estimation of Heterogeneous Treatment Effects.”</span> <em>Biometrika</em> 108 (2): 299–319.
+</div>
+<div id="ref-roth2023" class="csl-entry" role="listitem">
+Roth, Jonathan, Pedro H. C. Sant’Anna, Alyssa Bilinski, and John Poe. 2023. <span>“What’s Trending in Difference-in-Differences? A Synthesis of the Recent Econometrics Literature.”</span> <em>Journal of Econometrics</em> 235 (2): 2218–44. https://doi.org/<a href="https://doi.org/10.1016/j.jeconom.2023.03.008">https://doi.org/10.1016/j.jeconom.2023.03.008</a>.
+</div>
+<div id="ref-sun2021" class="csl-entry" role="listitem">
+Sun, Liyang, and Sarah Abraham. 2021. <span>“Estimating Dynamic Treatment Effects in Event Studies with Heterogeneous Treatment Effects.”</span> <em>Journal of Econometrics</em> 225 (2): 175–99. https://doi.org/<a href="https://doi.org/10.1016/j.jeconom.2020.09.006">https://doi.org/10.1016/j.jeconom.2020.09.006</a>.
+</div>
+<div id="ref-triyana2016" class="csl-entry" role="listitem">
+Triyana, Margaret. 2016. <span>“Do Health Care Providers Respond to Demand-Side Incentives? Evidence from Indonesia.”</span> <em>American Economic Journal: Economic Policy</em> 8 (4): 255–88. <a href="https://doi.org/10.1257/pol.20140048">https://doi.org/10.1257/pol.20140048</a>.
+</div>
+<div id="ref-wagerathey2018" class="csl-entry" role="listitem">
+Wager, Stefan, and Susan Athey. 2018. <span>“Estimation and Inference of Heterogeneous Treatment Effects Using Random Forests.”</span> <em>Journal of the American Statistical Association</em> 113 (523): 1228–42.
+</div>
+</div>
+</section></section>
+    </div>
+  <div class="quarto-auto-generated-content" style="display: none;">
+<div class="footer footer-default">
+
+</div>
+</div></div>
+
+  <script>window.backupDefine = window.define; window.define = undefined;</script>
+  <script src="site_libs/revealjs/dist/reveal.js"></script>
+  <!-- reveal.js plugins -->
+  <script src="site_libs/revealjs/plugin/quarto-line-highlight/line-highlight.js"></script>
+  <script src="site_libs/revealjs/plugin/pdf-export/pdfexport.js"></script>
+  <script src="site_libs/revealjs/plugin/reveal-menu/menu.js"></script>
+  <script src="site_libs/revealjs/plugin/reveal-menu/quarto-menu.js"></script>
+  <script src="site_libs/revealjs/plugin/reveal-chalkboard/plugin.js"></script>
+  <script src="site_libs/revealjs/plugin/quarto-support/support.js"></script>
+  
+
+  <script src="site_libs/revealjs/plugin/notes/notes.js"></script>
+  <script src="site_libs/revealjs/plugin/search/search.js"></script>
+  <script src="site_libs/revealjs/plugin/zoom/zoom.js"></script>
+  <script src="site_libs/revealjs/plugin/math/math.js"></script>
+  <script>window.define = window.backupDefine; window.backupDefine = undefined;</script>
+
+  <script>
+
+      // Full list of configuration options available at:
+      // https://revealjs.com/config/
+      Reveal.initialize({
+'controlsAuto': true,
+'previewLinksAuto': false,
+'pdfSeparateFragments': false,
+'autoAnimateEasing': "ease",
+'autoAnimateDuration': 1,
+'autoAnimateUnmatched': true,
+'jumpToSlide': true,
+'menu': {"side":"left","useTextContentForMissingTitles":true,"markers":false,"loadIcons":false,"custom":[{"title":"Tools","icon":"\u003ci class=\"fas fa-gear\">\u003c/i>","content":"\u003cul class=\"slide-menu-items\">\n\u003cli class=\"slide-tool-item active\" data-item=\"0\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.fullscreen(event)\">\u003ckbd>f\u003c/kbd> Fullscreen\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"1\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.speakerMode(event)\">\u003ckbd>s\u003c/kbd> Speaker View\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"2\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.overview(event)\">\u003ckbd>o\u003c/kbd> Slide Overview\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"3\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.togglePdfExport(event)\">\u003ckbd>e\u003c/kbd> PDF Export Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"4\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleScrollView(event)\">\u003ckbd>r\u003c/kbd> Scroll View Mode\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"5\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleChalkboard(event)\">\u003ckbd>b\u003c/kbd> Toggle Chalkboard\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"6\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.toggleNotesCanvas(event)\">\u003ckbd>c\u003c/kbd> Toggle Notes Canvas\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"7\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.downloadDrawings(event)\">\u003ckbd>d\u003c/kbd> Download Drawings\u003c/a>\u003c/li>\n\u003cli class=\"slide-tool-item\" data-item=\"8\">\u003ca href=\"#\" onclick=\"RevealMenuToolHandlers.keyboardHelp(event)\">\u003ckbd>?\u003c/kbd> Keyboard Help\u003c/a>\u003c/li>\n\u003c/ul>"}],"openButton":true,"openButtonLabel":"Slide menu"},
+'chalkboard': {"buttons":true,"theme":"whiteboard","boardmarkerWidth":2,"chalkWidth":2,"chalkEffect":0},
+'smaller': false,
+ 
+        // Display controls in the bottom right corner
+        controls: false,
+
+        // Help the user learn the controls by providing hints, for example by
+        // bouncing the down arrow when they first encounter a vertical slide
+        controlsTutorial: false,
+
+        // Determines where controls appear, "edges" or "bottom-right"
+        controlsLayout: 'edges',
+
+        // Visibility rule for backwards navigation arrows; "faded", "hidden"
+        // or "visible"
+        controlsBackArrows: 'faded',
+
+        // Display a presentation progress bar
+        progress: true,
+
+        // Display the page number of the current slide
+        slideNumber: false,
+
+        // 'all', 'print', or 'speaker'
+        showSlideNumber: 'all',
+
+        // Add the current slide number to the URL hash so that reloading the
+        // page/copying the URL will return you to the same slide
+        hash: true,
+
+        // Start with 1 for the hash rather than 0
+        hashOneBasedIndex: false,
+
+        // Flags if we should monitor the hash and change slides accordingly
+        respondToHashChanges: true,
+
+        // Push each slide change to the browser history
+        history: true,
+
+        // Enable keyboard shortcuts for navigation
+        keyboard: true,
+
+        // Enable the slide overview mode
+        overview: true,
+
+        // Disables the default reveal.js slide layout (scaling and centering)
+        // so that you can use custom CSS layout
+        disableLayout: false,
+
+        // Vertical centering of slides
+        center: false,
+
+        // Enables touch navigation on devices with touch input
+        touch: true,
+
+        // Loop the presentation
+        loop: false,
+
+        // Change the presentation direction to be RTL
+        rtl: false,
+
+        // see https://revealjs.com/vertical-slides/#navigation-mode
+        navigationMode: 'linear',
+
+        // Randomizes the order of slides each time the presentation loads
+        shuffle: false,
+
+        // Turns fragments on and off globally
+        fragments: true,
+
+        // Flags whether to include the current fragment in the URL,
+        // so that reloading brings you to the same fragment position
+        fragmentInURL: false,
+
+        // Flags if the presentation is running in an embedded mode,
+        // i.e. contained within a limited portion of the screen
+        embedded: false,
+
+        // Flags if we should show a help overlay when the questionmark
+        // key is pressed
+        help: true,
+
+        // Flags if it should be possible to pause the presentation (blackout)
+        pause: true,
+
+        // Flags if speaker notes should be visible to all viewers
+        showNotes: false,
+
+        // Global override for autoplaying embedded media (null/true/false)
+        autoPlayMedia: null,
+
+        // Global override for preloading lazy-loaded iframes (null/true/false)
+        preloadIframes: null,
+
+        // Number of milliseconds between automatically proceeding to the
+        // next slide, disabled when set to 0, this value can be overwritten
+        // by using a data-autoslide attribute on your slides
+        autoSlide: 0,
+
+        // Stop auto-sliding after user input
+        autoSlideStoppable: true,
+
+        // Use this method for navigation when auto-sliding
+        autoSlideMethod: null,
+
+        // Specify the average time in seconds that you think you will spend
+        // presenting each slide. This is used to show a pacing timer in the
+        // speaker view
+        defaultTiming: null,
+
+        // Enable slide navigation via mouse wheel
+        mouseWheel: false,
+
+        // The display mode that will be used to show slides
+        display: 'block',
+
+        // Hide cursor if inactive
+        hideInactiveCursor: true,
+
+        // Time before the cursor is hidden (in ms)
+        hideCursorTime: 5000,
+
+        // Opens links in an iframe preview overlay
+        previewLinks: false,
+
+        // Transition style (none/fade/slide/convex/concave/zoom)
+        transition: 'none',
+
+        // Transition speed (default/fast/slow)
+        transitionSpeed: 'default',
+
+        // Transition style for full page slide backgrounds
+        // (none/fade/slide/convex/concave/zoom)
+        backgroundTransition: 'none',
+
+        // Number of slides away from the current that are visible
+        viewDistance: 3,
+
+        // Number of slides away from the current that are visible on mobile
+        // devices. It is advisable to set this to a lower number than
+        // viewDistance in order to save resources.
+        mobileViewDistance: 2,
+
+        // The "normal" size of the presentation, aspect ratio will be preserved
+        // when the presentation is scaled to fit different resolutions. Can be
+        // specified using percentage units.
+        width: 1600,
+
+        height: 900,
+
+        // Factor of the display size that should remain empty around the content
+        margin: 0.1,
+
+        // Bounds for smallest/largest possible scale to apply to content
+        minScale: 0.1,
+
+        math: {
+          mathjax: 'https://cdn.jsdelivr.net/npm/mathjax@2.7.9/MathJax.js',
+          config: 'TeX-AMS_HTML-full',
+          tex2jax: {
+            inlineMath: [['\\(','\\)']],
+            displayMath: [['\\[','\\]']],
+            balanceBraces: true,
+            processEscapes: false,
+            processRefs: true,
+            processEnvironments: true,
+            preview: 'TeX',
+            skipTags: ['script','noscript','style','textarea','pre','code'],
+            ignoreClass: 'tex2jax_ignore',
+            processClass: 'tex2jax_process'
+          },
+        },
+
+        // reveal.js plugins
+        plugins: [QuartoLineHighlight, PdfExport, RevealMenu, RevealChalkboard, QuartoSupport,
+
+          RevealMath,
+          RevealNotes,
+          RevealSearch,
+          RevealZoom
+        ]
+      });
+    </script>
+    <script id="quarto-html-after-body" type="application/javascript">
+      window.document.addEventListener("DOMContentLoaded", function (event) {
+        const tabsets =  window.document.querySelectorAll(".panel-tabset-tabby")
+        tabsets.forEach(function(tabset) {
+          const tabby = new Tabby('#' + tabset.id);
+        });
+        const isCodeAnnotation = (el) => {
+          for (const clz of el.classList) {
+            if (clz.startsWith('code-annotation-')) {                     
+              return true;
+            }
+          }
+          return false;
+        }
+        const onCopySuccess = function(e) {
+          // button target
+          const button = e.trigger;
+          // don't keep focus
+          button.blur();
+          // flash "checked"
+          button.classList.add('code-copy-button-checked');
+          var currentTitle = button.getAttribute("title");
+          button.setAttribute("title", "Copied!");
+          let tooltip;
+          if (window.bootstrap) {
+            button.setAttribute("data-bs-toggle", "tooltip");
+            button.setAttribute("data-bs-placement", "left");
+            button.setAttribute("data-bs-title", "Copied!");
+            tooltip = new bootstrap.Tooltip(button, 
+              { trigger: "manual", 
+                customClass: "code-copy-button-tooltip",
+                offset: [0, -8]});
+            tooltip.show();    
+          }
+          setTimeout(function() {
+            if (tooltip) {
+              tooltip.hide();
+              button.removeAttribute("data-bs-title");
+              button.removeAttribute("data-bs-toggle");
+              button.removeAttribute("data-bs-placement");
+            }
+            button.setAttribute("title", currentTitle);
+            button.classList.remove('code-copy-button-checked');
+          }, 1000);
+          // clear code selection
+          e.clearSelection();
+        }
+        const getTextToCopy = function(trigger) {
+          const outerScaffold = trigger.parentElement.cloneNode(true);
+          const codeEl = outerScaffold.querySelector('code');
+          for (const childEl of codeEl.children) {
+            if (isCodeAnnotation(childEl)) {
+              childEl.remove();
+            }
+          }
+          return codeEl.innerText;
+        }
+        const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+          text: getTextToCopy
+        });
+        clipboard.on('success', onCopySuccess);
+        if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+          const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+            text: getTextToCopy,
+            container: window.document.getElementById('quarto-embedded-source-code-modal')
+          });
+          clipboardModal.on('success', onCopySuccess);
+        }
+          var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+          var mailtoRegex = new RegExp(/^mailto:/);
+            var filterRegex = new RegExp('/' + window.location.host + '/');
+          var isInternal = (href) => {
+              return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+          }
+          // Inspect non-navigation links and adorn them if external
+          window.quartoDecorateExternalLinks = function (root) {
+         var links = (root || window.document).querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+          for (var i=0; i<links.length; i++) {
+            const link = links[i];
+            if (!isInternal(link.href)) {
+              // undo the damage that might have been done by quarto-nav.js in the case of
+              // links that we want to consider external
+              if (link.dataset.originalHref !== undefined) {
+                link.href = link.dataset.originalHref;
+              }
+              if (!link.classList.contains('no-external-icon')) {
+              }
+            }
+          }
+          };
+          window.quartoDecorateExternalLinks(window.document);
+        // Esc closes the popup (WCAG 1.4.13) and focus leaving both trigger and
+        // popup closes it (WCAG 2.4.11); tippy handles neither for interactive popups.
+        const hideOnEscAndFocusOut = {
+          name: 'hideOnEscAndFocusOut',
+          defaultValue: true,
+          fn(instance) {
+            const dismiss = () => {
+              // A show scheduled by the trigger delay would otherwise reopen it
+              instance.clearDelayTimeouts();
+              instance.hide();
+            };
+            const onKeyDown = (event) => {
+              if (event.key !== 'Escape') {
+                return;
+              }
+              // Keep Esc from also reaching page handlers (e.g. reveal.js overview),
+              // except an open reveal.js slide menu, which Esc should close too.
+              // The menu handles keys only when its keyboard option is on.
+              const menuHandlesEsc = window.Reveal?.getPlugin?.('menu')?.isOpen() &&
+                window.Reveal.getConfig().menu?.keyboard !== false;
+              if (!menuHandlesEsc) {
+                event.stopPropagation();
+              }
+              if (instance.popper.contains(window.document.activeElement)) {
+                // Disabled while refocusing so the focus trigger does not reopen it
+                instance.disable();
+                instance.reference.focus();
+                instance.enable();
+              }
+              dismiss();
+            };
+            const onFocusOut = (event) => {
+              const target = event.relatedTarget;
+              if (target && !instance.reference.contains(target) &&
+                  !instance.popper.contains(target)) {
+                dismiss();
+              }
+            };
+            // On the trigger too: a click trigger (code-annotations: select) has no
+            // blur handling. Attached for the instance's lifetime so leaving the
+            // trigger also cancels a show still pending on the trigger delay.
+            instance.reference.addEventListener('focusout', onFocusOut);
+            return {
+              onShow() {
+                window.document.addEventListener('keydown', onKeyDown, true);
+                instance.popper.addEventListener('focusout', onFocusOut);
+              },
+              onHide() {
+                window.document.removeEventListener('keydown', onKeyDown, true);
+                instance.popper.removeEventListener('focusout', onFocusOut);
+              },
+              onDestroy() {
+                instance.reference.removeEventListener('focusout', onFocusOut);
+              },
+            };
+          },
+        };
+        function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+          const config = {
+            allowHTML: true,
+            maxWidth: 500,
+            delay: 100,
+            arrow: false,
+            appendTo: function(el) {
+                return el.closest('section.slide') || el.parentElement;
+            },
+            interactive: true,
+            interactiveBorder: 10,
+            theme: 'light-border',
+            placement: 'bottom-start',
+            plugins: [hideOnEscAndFocusOut],
+          };
+          if (contentFn) {
+            config.content = contentFn;
+          }
+          if (onTriggerFn) {
+            config.onTrigger = onTriggerFn;
+          }
+          if (onUntriggerFn) {
+            config.onUntrigger = onUntriggerFn;
+          }
+            config['offset'] = [0,0];
+            config['maxWidth'] = 700;
+          window.tippy(el, config); 
+        }
+        const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+        for (var i=0; i<noterefs.length; i++) {
+          const ref = noterefs[i];
+          tippyHover(ref, function() {
+            // use id or data attribute instead here
+            let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+            try { href = new URL(href).hash; } catch {}
+            const id = href.replace(/^#\/?/, "");
+            const note = window.document.getElementById(id);
+            if (note) {
+              return note.innerHTML;
+            } else {
+              return "";
+            }
+          });
+        }
+        const findCites = (el) => {
+          const parentEl = el.parentElement;
+          if (parentEl) {
+            const cites = parentEl.dataset.cites;
+            if (cites) {
+              return {
+                el,
+                cites: cites.split(' ')
+              };
+            } else {
+              return findCites(el.parentElement)
+            }
+          } else {
+            return undefined;
+          }
+        };
+        var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+        for (var i=0; i<bibliorefs.length; i++) {
+          const ref = bibliorefs[i];
+          const citeInfo = findCites(ref);
+          if (citeInfo) {
+            tippyHover(citeInfo.el, function() {
+              var popup = window.document.createElement('div');
+              citeInfo.cites.forEach(function(cite) {
+                var citeDiv = window.document.createElement('div');
+                citeDiv.classList.add('hanging-indent');
+                citeDiv.classList.add('csl-entry');
+                var biblioDiv = window.document.getElementById('ref-' + cite);
+                if (biblioDiv) {
+                  citeDiv.innerHTML = biblioDiv.innerHTML;
+                }
+                popup.appendChild(citeDiv);
+              });
+              return popup.innerHTML;
+            });
+          }
+        }
+      });
+      </script>
+    
+
+</body></html>

@@ -247,6 +247,7 @@ Paul Schrimpf
 <li><a href="#/introduction" id="/toc-introduction">Introduction</a></li>
 <li><a href="#/instrumental-variables" id="/toc-instrumental-variables">Instrumental Variables</a></li>
 <li><a href="#/example-returns-to-education" id="/toc-example-returns-to-education">Example: Returns to Education</a></li>
+<li><a href="#/misspecified-linearity" id="/toc-misspecified-linearity">Misspecified Linearity</a></li>
 <li><a href="#/weak-instruments" id="/toc-weak-instruments">Weak Instruments</a></li>
 </ul>
 </nav>
@@ -306,13 +307,26 @@ Y_i = X_i'\beta + \underbrace{u_i}_{\equiv W_i'\gamma_0 + \epsilon_i}
 <li class="fragment">OLS inconsistent and biased</li>
 </ul>
 <p><span class="math display">\[
-\plim \hat{\beta}^{OLS} \inprob \beta_0 + \Er[X_i X_i']^{-1} \Er[X_i W_i'] \gamma_0
+\hat{\beta}^{OLS} \inprob \beta_0 + \Er[X_i X_i']^{-1} \Er[X_i W_i'] \gamma_0
 \]</span></p>
 <ul>
 <li class="fragment">Or if <span class="math inline">\(X_i = (1, x_i)'\)</span> and <span class="math inline">\(W_i\)</span> is a scalar, <span class="math inline">\(y_i = \beta_0 + \beta_1 x_i + \gamma_0 w_i + \epsilon\)</span> <span class="math display">\[
-\plim \hat{\beta}_1 \inprob \beta_1 + \frac{\cov(x_i,w_i)}{\var(x_i)} \gamma_0
+\hat{\beta}_1 \inprob \beta_1 + \frac{\cov(x_i,w_i)}{\var(x_i)} \gamma_0
 \]</span></li>
 </ul>
+<aside class="notes">
+<p>When an omitted variable <span class="math inline">\(W_i\)</span> both affects the outcome (<span class="math inline">\(\gamma_0 \neq 0\)</span>) and is correlated with the regressor of interest (<span class="math inline">\(\Er[X_i W_i'] \neq 0\)</span>), OLS attributes part of the effect of <span class="math inline">\(W_i\)</span> to <span class="math inline">\(X_i\)</span>. Because this bias does not vanish as the sample size grows, OLS is inconsistent. The scalar formula makes the sign of the bias transparent: if <span class="math inline">\(\cov(x_i, w_i)\)</span> and <span class="math inline">\(\gamma_0\)</span> have the same sign, OLS is biased upward; if they have opposite signs, OLS is biased downward.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="simultaneity" class="slide level2">
 <h2>Simultaneity</h2>
@@ -337,7 +351,7 @@ Q_i^S &amp; = Q_i^D
 <li>Structural equations: (demand and inverse supply): <span class="math display">\[
 \begin{align*}
 Q_i &amp; = P_i \beta_D + X_D'\gamma_D + u_{D,i} \\
-P_i &amp; = Q_i \frac{1}{\beta_S}  - X_S'\gamma_D\frac{1}{\beta_S} - u_{S,i}\frac{1}{\beta_S} \\
+P_i &amp; = Q_i \frac{1}{\beta_S}  - X_S'\gamma_S\frac{1}{\beta_S} - u_{S,i}\frac{1}{\beta_S} \\
 \end{align*}
 \]</span></li>
 <li>Reduced form: <span class="math display">\[
@@ -348,9 +362,22 @@ P_i = &amp; \frac{1}{\beta_D - \beta_S}\left(-X_{D,i}' \gamma_D + X_{S,i}'\gamma
 \]</span></li>
 <li><span class="math inline">\(\Er[P_i u_{D,i}] \neq 0\)</span>, so OLS estimate of <span class="math inline">\(Q_i = P_i \beta_D + X_D'\gamma_D + u_{D,i}\)</span> is biased and inconsistent</li>
 </ul>
+<aside class="notes">
+<p>In equilibrium, price <span class="math inline">\(P_i\)</span> and quantity <span class="math inline">\(Q_i\)</span> are jointly determined by both demand and supply shocks. From the reduced form for <span class="math inline">\(P_i\)</span>, a positive demand shock <span class="math inline">\(u_{D,i}\)</span> raises equilibrium price (since <span class="math inline">\(\beta_D &lt; 0 &lt; \beta_S\)</span>, we have <span class="math inline">\(-1/(\beta_D - \beta_S) &gt; 0\)</span>). Thus <span class="math inline">\(P_i\)</span> is positively correlated with <span class="math inline">\(u_{D,i}\)</span>, biasing an OLS regression of <span class="math inline">\(Q_i\)</span> on <span class="math inline">\(P_i\)</span> upward (less negative than the true demand slope <span class="math inline">\(\beta_D\)</span>). Notice that a supply shifter <span class="math inline">\(X_{S,i}\)</span> shifts <span class="math inline">\(P_i\)</span> without directly entering demand—making <span class="math inline">\(X_{S,i}\)</span> a valid instrument for estimating demand.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
-<section id="measurment-error" class="slide level2">
-<h2>Measurment Error</h2>
+<section id="measurement-error" class="slide level2">
+<h2>Measurement Error</h2>
 <ul>
 <li>True model <span class="math display">\[
 Y_i = \beta_0 + \beta_1 x_i^* + \epsilon_i
@@ -361,6 +388,19 @@ Y_i = \beta_0 + \beta_1 x_i + \underbrace{\tilde{\epsilon}_i}_{\equiv -\beta_1 u
 \]</span></li>
 <li><span class="math inline">\(\Er[x_i\tilde{\epsilon}_i] = -\beta_1\Er[u_i^2] \neq 0\)</span></li>
 </ul>
+<aside class="notes">
+<p>Classical measurement error assumes the noise <span class="math inline">\(u_i\)</span> is mean-zero and uncorrelated with both the true value <span class="math inline">\(x_i^*\)</span> and <span class="math inline">\(\epsilon_i\)</span>. Substituting <span class="math inline">\(x_i^* = x_i - u_i\)</span> puts <span class="math inline">\(-\beta_1 u_i\)</span> into the error term, creating correlation with <span class="math inline">\(x_i\)</span>. This produces attenuation bias: <span class="math inline">\(\hat{\beta}_1^{OLS} \inprob \beta_1 \frac{\var(x_i^*)}{\var(x_i^*) + \var(u_i)}\)</span>, shrinking the estimate toward zero. A second noisy measurement of <span class="math inline">\(x_i^*\)</span> with independent error can serve as an instrument to remove this bias.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section></section>
 <section>
 <section id="instrumental-variables" class="title-slide slide level1 center">
@@ -383,7 +423,7 @@ Y_i = \underbrace{X_i}_{\in \R^k}' \beta_0 + \epsilon_i
 </ol></li>
 </ul>
 </div><div class="column" style="width:50%;">
-<div id="80d2af9c" class="cell" data-execution_count="1">
+<div id="9942f4a9" class="cell" data-execution_count="1">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb1-1"><a aria-label="1"></a><span class="im">import</span> pyvis</span>
@@ -455,7 +495,7 @@ Y_i = \underbrace{X_i}_{\in \R^k}' \beta_0 + \epsilon_i
 <ul>
 <li>From <span class="citation" data-cites="ak1991">Angrist and Krueger (<a href="#/references" role="doc-biblioref" onclick="">1991</a>)</span></li>
 </ul>
-<div id="7f85663d" class="cell" data-execution_count="2">
+<div id="826be268" class="cell" data-execution_count="2">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb3-1"><a aria-label="1"></a><span class="co"># import graphviz as gr</span></span>
@@ -482,7 +522,7 @@ Y_i = \underbrace{X_i}_{\in \R^k}' \beta_0 + \epsilon_i
 <h2>Example: Returns to Education</h2>
 <div class="columns">
 <div class="column" style="width:50%;">
-<div id="43190226" class="cell" data-execution_count="3">
+<div id="1d0663d2" class="cell" data-execution_count="3">
 <details class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb5-1"><a aria-label="1"></a>g <span class="op">=</span> pyvis.network.Network(notebook<span class="op">=</span><span class="va">True</span>,directed<span class="op">=</span><span class="va">True</span>, cdn_resources<span class="op">=</span><span class="st">'in_line'</span>, height<span class="op">=</span><span class="st">'400px'</span>, width<span class="op">=</span><span class="st">'400px'</span>)</span>
@@ -503,7 +543,7 @@ Y_i = \underbrace{X_i}_{\in \R^k}' \beta_0 + \epsilon_i
 </div>
 </div>
 </div><div class="column" style="width:50%;">
-<div id="06e6affb" class="cell" data-execution_count="4">
+<div id="9aa3b8c0" class="cell" data-execution_count="4">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb7-1"><a aria-label="1"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
 <span id="cb7-2"><a aria-label="2"></a></span>
 <span id="cb7-3"><a aria-label="3"></a>df <span class="op">=</span> pd.read_csv(<span class="st">'data/ak91.csv'</span>)</span>
@@ -589,14 +629,27 @@ Y_i = \underbrace{X_i}_{\in \R^k}' \beta_0 + \epsilon_i
 <ul>
 <li>We must assume that
 <ol type="1">
-<li>Relevance: <span class="math inline">\(\cov(QOB, Education) \neq 0\)</span></li>
-<li>Exogeneity: <span class="math inline">\(Earnings \perp QOB \mid Education\)</span></li>
+<li>Relevance: <span class="math inline">\(\cov(QOB, \text{Education}) \neq 0\)</span></li>
+<li>Exogeneity (exclusion &amp; independence): <span class="math inline">\(QOB \indep \text{Earnings}(e)\)</span> (equivalently, <span class="math inline">\(\cov(QOB, \text{Ability}) = 0\)</span> and <span class="math inline">\(QOB\)</span> affects earnings only through education)</li>
 </ol></li>
 </ul>
+<aside class="notes">
+<p>Be careful not to state exogeneity as <span class="math inline">\(\text{Earnings} \indep QOB \mid \text{Education}\)</span>. In the DAG, <span class="math inline">\(\text{Education}\)</span> is a <em>collider</em> caused by both <span class="math inline">\(QOB\)</span> and <span class="math inline">\(\text{Ability}\)</span>: conditioning on <span class="math inline">\(\text{Education}\)</span> opens the path <span class="math inline">\(QOB \to \text{Education} \leftarrow \text{Ability} \to \text{Earnings}\)</span>, making <span class="math inline">\(QOB\)</span> and <span class="math inline">\(\text{Earnings}\)</span> dependent even when <span class="math inline">\(QOB\)</span> is a completely valid instrument! Instead, exogeneity requires that <span class="math inline">\(QOB\)</span> is independent of potential earnings <span class="math inline">\(\text{Earnings}(e)\)</span> (no direct effect of <span class="math inline">\(QOB\)</span> on earnings, and no shared unobserved confounder with earnings).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="example-relevance" class="slide level2">
 <h2>Example: Relevance</h2>
-<div id="cfa0c221" class="cell columns column-output-location" data-execution_count="5">
+<div id="c66fbefd" class="cell columns column-output-location" data-execution_count="5">
 <div class="column">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb8-1"><a aria-label="1"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
 <span id="cb8-2"><a aria-label="2"></a>group_data <span class="op">=</span> (df</span>
@@ -629,7 +682,7 @@ Y_i = \underbrace{X_i}_{\in \R^k}' \beta_0 + \epsilon_i
 </section>
 <section id="example-relevance-1" class="slide level2">
 <h2>Example: Relevance</h2>
-<div id="7a54a8c1" class="cell columns column-output-location" data-execution_count="6">
+<div id="c0b2ee41" class="cell columns column-output-location" data-execution_count="6">
 <div class="column">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb9"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb9-1"><a aria-label="1"></a><span class="co"># Convert the quarter of birth to dummy variables</span></span>
 <span id="cb9-2"><a aria-label="2"></a>factor_data <span class="op">=</span> df.assign(<span class="op">**</span>{<span class="ss">f"q</span><span class="sc">{</span><span class="bu">int</span>(q)<span class="sc">}</span><span class="ss">"</span>: (df[<span class="st">"quarter_of_birth"</span>] <span class="op">==</span> q).astype(<span class="bu">int</span>)</span>
@@ -640,12 +693,12 @@ Y_i = \underbrace{X_i}_{\in \R^k}' \beta_0 + \epsilon_i
 <span id="cb9-7"><a aria-label="7"></a></span>
 <span id="cb9-8"><a aria-label="8"></a>first_stage <span class="op">=</span> smf.ols(<span class="st">"years_of_schooling ~ C(year_of_birth) + C(state_of_birth) + q4"</span>, data<span class="op">=</span>factor_data).fit()</span>
 <span id="cb9-9"><a aria-label="9"></a></span>
-<span id="cb9-10"><a aria-label="10"></a><span class="bu">print</span>(<span class="st">"q4 parameter estimate:, "</span>, first_stage.params[<span class="st">"q4"</span>])</span>
-<span id="cb9-11"><a aria-label="11"></a><span class="bu">print</span>(<span class="st">"q4 p-value:, "</span>, first_stage.pvalues[<span class="st">"q4"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb9-10"><a aria-label="10"></a><span class="bu">print</span>(<span class="st">"q4 parameter estimate:"</span>, first_stage.params[<span class="st">"q4"</span>])</span>
+<span id="cb9-11"><a aria-label="11"></a><span class="bu">print</span>(<span class="st">"q4 p-value:"</span>, first_stage.pvalues[<span class="st">"q4"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>q4 parameter estimate:,  0.10085809272787
-q4 p-value:,  5.464829416603008e-15</code></pre>
+<pre><code>q4 parameter estimate: 0.10085809272787
+q4 p-value: 5.464829416603008e-15</code></pre>
 </div>
 </div></div>
 </section>
@@ -661,7 +714,7 @@ q4 p-value:,  5.464829416603008e-15</code></pre>
 </section>
 <section id="example-reduced-form" class="slide level2">
 <h2>Example: Reduced Form</h2>
-<div id="72dacb2e" class="cell columns column-output-location" data-execution_count="7">
+<div id="bf506498" class="cell columns column-output-location" data-execution_count="7">
 <div class="column">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb11"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb11-1"><a aria-label="1"></a><span class="co"># Plot the reduced form</span></span>
 <span id="cb11-2"><a aria-label="2"></a>plt.figure(figsize<span class="op">=</span>(<span class="dv">6</span>,<span class="dv">6</span>))</span>
@@ -687,31 +740,44 @@ q4 p-value:,  5.464829416603008e-15</code></pre>
 </section>
 <section id="example-reduced-form-1" class="slide level2">
 <h2>Example: Reduced Form</h2>
-<div id="30d342c3" class="cell columns column-output-location" data-execution_count="8">
+<div id="342f19ab" class="cell columns column-output-location" data-execution_count="8">
 <div class="column">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb12"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb12-1"><a aria-label="1"></a><span class="co"># Run the reduced form</span></span>
 <span id="cb12-2"><a aria-label="2"></a>reduced_form <span class="op">=</span> smf.ols(<span class="st">"log_wage ~ C(year_of_birth) + C(state_of_birth) + q4"</span>, data<span class="op">=</span>factor_data).fit()</span>
 <span id="cb12-3"><a aria-label="3"></a></span>
-<span id="cb12-4"><a aria-label="4"></a><span class="bu">print</span>(<span class="st">"q4 parameter estimate:, "</span>, reduced_form.params[<span class="st">"q4"</span>])</span>
-<span id="cb12-5"><a aria-label="5"></a><span class="bu">print</span>(<span class="st">"q4 p-value:, "</span>, reduced_form.pvalues[<span class="st">"q4"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb12-4"><a aria-label="4"></a><span class="bu">print</span>(<span class="st">"q4 parameter estimate:"</span>, reduced_form.params[<span class="st">"q4"</span>])</span>
+<span id="cb12-5"><a aria-label="5"></a><span class="bu">print</span>(<span class="st">"q4 p-value:"</span>, reduced_form.pvalues[<span class="st">"q4"</span>])</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>q4 parameter estimate:,  0.008603484260140903
-q4 p-value:,  0.0014949127183642756</code></pre>
+<pre><code>q4 parameter estimate: 0.008603484260140903
+q4 p-value: 0.0014949127183642756</code></pre>
 </div>
 </div></div>
 </section>
 <section id="example-2sls" class="slide level2">
 <h2>Example: 2SLS</h2>
-<div id="b2a1b223" class="cell columns column-output-location" data-execution_count="9">
+<div id="8993f9c0" class="cell columns column-output-location" data-execution_count="9">
 <div class="column">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb14"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb14-1"><a aria-label="1"></a>ate_iv <span class="op">=</span> reduced_form.params[<span class="st">"q4"</span>] <span class="op">/</span> first_stage.params[<span class="st">"q4"</span>]</span>
-<span id="cb14-2"><a aria-label="2"></a><span class="bu">print</span>(<span class="st">"ATE (IV):"</span>, ate_iv)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb14-2"><a aria-label="2"></a><span class="bu">print</span>(<span class="st">"IV estimate (Wald / 2SLS):"</span>, ate_iv)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div><div class="column">
 <div class="cell-output cell-output-stdout">
-<pre><code>ATE (IV): 0.08530286492085838</code></pre>
+<pre><code>IV estimate (Wald / 2SLS): 0.08530286492085838</code></pre>
 </div>
 </div></div>
+<aside class="notes">
+<p>With a single binary instrument (<code>q4</code>) and the same controls in both stages, the 2SLS estimate equals the ratio of the reduced-form coefficient to the first-stage coefficient. Note that if returns to schooling are heterogeneous across individuals, this ratio identifies a Local Average Treatment Effect (LATE)—the average return for “compliers” whose schooling was increased by compulsory-schooling laws—rather than the population ATE.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="example-returns-to-education-4" class="slide level2">
 <h2>Example: Returns to Education</h2>
@@ -727,7 +793,7 @@ q4 p-value:,  0.0014949127183642756</code></pre>
 </section>
 <section id="example-linearmodels" class="slide level2">
 <h2>Example: <code>linearmodels</code></h2>
-<div id="3b980fec" class="cell" data-execution_count="10">
+<div id="b3cc212b" class="cell" data-execution_count="10">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb16"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb16-1"><a aria-label="1"></a><span class="im">from</span> linearmodels.iv <span class="im">import</span> IV2SLS</span>
 <span id="cb16-2"><a aria-label="2"></a></span>
 <span id="cb16-3"><a aria-label="3"></a>formula <span class="op">=</span> <span class="st">'log_wage ~ 1 + C(year_of_birth) + C(state_of_birth) + [years_of_schooling ~ q4]'</span></span>
@@ -739,8 +805,8 @@ q4 p-value:,  0.0014949127183642756</code></pre>
 Dep. Variable:               log_wage   R-squared:                      0.1217
 Estimator:                    IV-2SLS   Adj. R-squared:                 0.1215
 No. Observations:              329509   F-statistic:                 1.028e+04
-Date:                Tue, Nov 03 2026   P-value (F-stat)                0.0000
-Time:                        07:41:54   Distribution:                 chi2(60)
+Date:                Sun, Dec 06 2026   P-value (F-stat)                0.0000
+Time:                        08:59:26   Distribution:                 chi2(60)
 Cov. Estimator:                robust                                         
                                                                               
                                      Parameter Estimates                                     
@@ -819,7 +885,7 @@ Debiased: False</code></pre>
 </section>
 <section id="example-pyfixest" class="slide level2">
 <h2>Example: <code>pyfixest</code></h2>
-<div id="a8889e4d" class="cell" data-execution_count="11">
+<div id="6ebfe5ba" class="cell" data-execution_count="11">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb18"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb18-1"><a aria-label="1"></a><span class="im">import</span> pyfixest <span class="im">as</span> pf</span>
 <span id="cb18-2"><a aria-label="2"></a>ivpf <span class="op">=</span> pf.feols(<span class="st">'log_wage ~ 1 | state_of_birth + year_of_birth | years_of_schooling ~ q4'</span>, data<span class="op">=</span>factor_data, vcov<span class="op">=</span><span class="st">"HC1"</span>)</span>
 <span id="cb18-3"><a aria-label="3"></a>pf.etable(ivpf, <span class="bu">type</span><span class="op">=</span><span class="st">'md'</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
@@ -837,7 +903,7 @@ Debiased: False</code></pre>
 </section>
 <section id="example-ivmodels" class="slide level2">
 <h2>Example: <code>ivmodels</code></h2>
-<div id="5b9aae92" class="cell" data-execution_count="12">
+<div id="075730ed" class="cell" data-execution_count="12">
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb20"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb20-1"><a aria-label="1"></a><span class="im">from</span> patsy <span class="im">import</span> dmatrices</span>
 <span id="cb20-2"><a aria-label="2"></a><span class="im">import</span> ivmodels</span>
 <span id="cb20-3"><a aria-label="3"></a>y,X <span class="op">=</span> dmatrices(<span class="st">"log_wage ~ 0 + years_of_schooling"</span>, data<span class="op">=</span>factor_data, return_type<span class="op">=</span><span class="st">'dataframe'</span>)</span>
@@ -857,6 +923,284 @@ Endogenous model statistic: 11.15, p-value: 0.0008402
 (Multivariate) F-statistic: 61.09, p-value: 5.44e-15</code></pre>
 </div>
 </div>
+</section></section>
+<section>
+<section id="misspecified-linearity" class="title-slide slide level1 center">
+<h1>Misspecified Linearity</h1>
+
+</section>
+<section id="misspecified-linearity-1" class="slide level2">
+<h2>Misspecified Linearity</h2>
+<ul>
+<li>2SLS with controls assumes both stages are linear in <span class="math inline">\(x_i\)</span> <span class="math display">\[
+y_i = d_i\beta + x_i'\gamma + \epsilon_i, \qquad
+d_i = z_i\pi + x_i'\delta + \nu_i
+\]</span></li>
+<li>With binary <span class="math inline">\(z_i\)</span>, 2SLS uses <span class="math inline">\(\tilde z_i = z_i - L(z_i|x_i)\)</span>, where <span class="math inline">\(L\)</span> is the linear projection</li>
+<li>The 2SLS estimand is <span class="math inline">\(\Er[y_i\tilde z_i]/\Er[d_i\tilde z_i]\)</span></li>
+<li>If <span class="math inline">\(\Er[z_i|x_i]\)</span> is nonlinear, <span class="math inline">\(\tilde z_i\)</span> retains the nonlinear part</li>
+<li>Combined with nonlinear <span class="math inline">\(\Er[y_i|x_i]\)</span>, this creates bias</li>
+</ul>
+<aside class="notes">
+<p>With controls <span class="math inline">\(x_i\)</span>, 2SLS replaces <span class="math inline">\(z_i\)</span> with <span class="math inline">\(\tilde z_i = z_i - L(z_i \mid x_i)\)</span>, the residual from a linear regression of <span class="math inline">\(z_i\)</span> on <span class="math inline">\(x_i\)</span>. Using the law of iterated expectations, the numerator of the 2SLS estimand decomposes as <span class="math display">\[
+\Er[y_i\tilde z_i] = \Er\!\left[\Er[y_i\mid x_i]\left(\Er[z_i\mid x_i]-L(z_i\mid x_i)\right)\right] + \Er[\cov(y_i,z_i\mid x_i)],
+\]</span> and the denominator <span class="math inline">\(\Er[d_i\tilde z_i]\)</span> has the exact same form with <span class="math inline">\(d_i\)</span> in place of <span class="math inline">\(y_i\)</span>. The second term is a variance-weighted reduced-form effect, since <span class="math inline">\(\cov(y_i, z_i \mid x_i) = \var(z_i \mid x_i)\bigl(\Er[y_i \mid z_i=1, x_i] - \Er[y_i \mid z_i=0, x_i]\bigr)\)</span>.</p>
+<p>The first term is a bias term. It vanishes if either <span class="math inline">\(\Er[z_i\mid x_i]\)</span> is linear (so <span class="math inline">\(\Er[z_i\mid x_i] = L(z_i\mid x_i)\)</span>) or <span class="math inline">\(\Er[y_i\mid x_i]\)</span> is linear (because linear projection residuals are orthogonal to linear functions of <span class="math inline">\(x_i\)</span>). When <em>both</em> <span class="math inline">\(\Er[z_i\mid x_i]\)</span> and <span class="math inline">\(\Er[y_i\mid x_i]\)</span> (or <span class="math inline">\(\Er[d_i\mid x_i]\)</span>) are nonlinear, the bias term is generally nonzero—and 2SLS can even put negative weights on some conditional LATEs.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="simulation-design" class="slide level2">
+<h2>Simulation Design</h2>
+<ul>
+<li><span class="math inline">\(z_i \in \{0,1\}\)</span> instrument, <span class="math inline">\(d_i \in \{0,1\}\)</span> treatment, scalar control <span class="math inline">\(x_i\)</span></li>
+<li><span class="math inline">\(x_i = x_i^d + \eta_i\)</span>, with <span class="math inline">\(x_i^d,\eta_i \sim N(0,1)\)</span></li>
+<li>Instrument: <span class="math inline">\(P(z_i=1\mid x_i) = \Lambda(s \arctan x_i)\)</span></li>
+<li>Treatment: <span class="math inline">\(d_i = 1\{x_i^d + \nu_i + z_i + \epsilon_i^d &gt; 0\}\)</span></li>
+<li>Treatment effect: <span class="math inline">\(\Delta(x_i) + \epsilon_i^d\)</span>, with <span class="math inline">\(\Delta(x_i) = 1 + x_i^3/10\)</span></li>
+<li>Outcome: <span class="math inline">\(y_i = d_i(\Delta(x_i) + \epsilon_i^d) + \epsilon_i^d + \epsilon_i\)</span></li>
+<li>Target: <span class="math inline">\(\text{LATE} = \Er[\Delta(x_i)+\epsilon_i^d \mid d_i(1) &gt; d_i(0)]\)</span></li>
+</ul>
+<aside class="notes">
+<p>This simulation lets us dial the nonlinearity of the instrument propensity <span class="math inline">\(P(z_i=1 \mid x_i)\)</span> up or down using the parameter <span class="math inline">\(s\)</span>, while keeping the instrument completely valid (exogenous conditional on <span class="math inline">\(x_i\)</span>, monotonic, and strong).</p>
+<p>Notice why OLS is biased even after controlling flexibly for <span class="math inline">\(x_i\)</span>: the unobserved shock <span class="math inline">\(\epsilon_i^d\)</span> enters <em>both</em> the treatment decision <span class="math inline">\(d_i\)</span> and the outcome <span class="math inline">\(y_i\)</span> (both in the baseline outcome <span class="math inline">\(y_i(0) = \epsilon_i^d + \epsilon_i\)</span> and in the individual treatment effect <span class="math inline">\(\Delta(x_i) + \epsilon_i^d\)</span>). Because <span class="math inline">\(\epsilon_i^d\)</span> also enters the treatment effect, compliers—individuals pushed into treatment by <span class="math inline">\(z_i\)</span>—have a different average treatment effect than the overall population.</p>
+<p>Because <span class="math inline">\(z_i\)</span> only pushes <span class="math inline">\(d_i\)</span> upward, there are no defiers. Notice also that <span class="math inline">\(d_i(1)\)</span>, <span class="math inline">\(d_i(0)\)</span>, and the treatment effect do not depend on <span class="math inline">\(s\)</span>, so the population LATE is the same (~<span class="math inline">\(0.76\)</span>) for every value of <span class="math inline">\(s\)</span>. At <span class="math inline">\(s = 0.1\)</span>, <span class="math inline">\(P(z_i=1\mid x_i)\)</span> is nearly linear; at <span class="math inline">\(s = 2\log(0.975/0.025)/\pi \approx 2.33\)</span>, it has a pronounced <span class="math inline">\(S\)</span>-shape. Even in the strong-nonlinearity design, the instrument is very strong (first-stage <span class="math inline">\(t \approx 32\)</span>), so any bias comes purely from functional-form misspecification, not weak instruments.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+<div id="b4790d4e" class="cell" data-execution_count="13">
+<details class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a aria-label="1"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb22-2"><a aria-label="2"></a><span class="im">import</span> pandas <span class="im">as</span> pd</span>
+<span id="cb22-3"><a aria-label="3"></a><span class="im">import</span> matplotlib.pyplot <span class="im">as</span> plt</span>
+<span id="cb22-4"><a aria-label="4"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb22-5"><a aria-label="5"></a><span class="im">from</span> patsy <span class="im">import</span> dmatrix</span>
+<span id="cb22-6"><a aria-label="6"></a><span class="im">from</span> doubleml <span class="im">import</span> DoubleMLData, DoubleMLIIVM</span>
+<span id="cb22-7"><a aria-label="7"></a><span class="im">from</span> sklearn.linear_model <span class="im">import</span> LogisticRegression, RidgeCV</span>
+<span id="cb22-8"><a aria-label="8"></a><span class="im">from</span> sklearn.pipeline <span class="im">import</span> make_pipeline</span>
+<span id="cb22-9"><a aria-label="9"></a><span class="im">from</span> sklearn.preprocessing <span class="im">import</span> PolynomialFeatures, SplineTransformer</span>
+<span id="cb22-10"><a aria-label="10"></a></span>
+<span id="cb22-11"><a aria-label="11"></a>rng <span class="op">=</span> np.random.default_rng(<span class="dv">526</span>)</span>
+<span id="cb22-12"><a aria-label="12"></a></span>
+<span id="cb22-13"><a aria-label="13"></a><span class="kw">def</span> expit(x):</span>
+<span id="cb22-14"><a aria-label="14"></a>    <span class="cf">return</span> <span class="dv">1</span> <span class="op">/</span> (<span class="dv">1</span> <span class="op">+</span> np.exp(<span class="op">-</span>x))</span>
+<span id="cb22-15"><a aria-label="15"></a></span>
+<span id="cb22-16"><a aria-label="16"></a><span class="kw">def</span> sim(n, slope, rng):</span>
+<span id="cb22-17"><a aria-label="17"></a>    xd <span class="op">=</span> rng.standard_normal(n)</span>
+<span id="cb22-18"><a aria-label="18"></a>    x <span class="op">=</span> xd <span class="op">+</span> rng.standard_normal(n)</span>
+<span id="cb22-19"><a aria-label="19"></a>    z <span class="op">=</span> (rng.random(n) <span class="op">&lt;</span> expit(slope <span class="op">*</span> np.arctan(x))).astype(<span class="bu">float</span>)</span>
+<span id="cb22-20"><a aria-label="20"></a>    derr <span class="op">=</span> rng.standard_normal(n)</span>
+<span id="cb22-21"><a aria-label="21"></a>    de <span class="op">=</span> rng.standard_normal(n)</span>
+<span id="cb22-22"><a aria-label="22"></a>    d <span class="op">=</span> (xd <span class="op">+</span> derr <span class="op">+</span> z <span class="op">+</span> de <span class="op">&gt;</span> <span class="dv">0</span>).astype(<span class="bu">float</span>)</span>
+<span id="cb22-23"><a aria-label="23"></a>    d1 <span class="op">=</span> (xd <span class="op">+</span> derr <span class="op">+</span> <span class="dv">1</span> <span class="op">+</span> de <span class="op">&gt;</span> <span class="dv">0</span>).astype(<span class="bu">float</span>)</span>
+<span id="cb22-24"><a aria-label="24"></a>    d0 <span class="op">=</span> (xd <span class="op">+</span> derr <span class="op">+</span> de <span class="op">&gt;</span> <span class="dv">0</span>).astype(<span class="bu">float</span>)</span>
+<span id="cb22-25"><a aria-label="25"></a>    te <span class="op">=</span> <span class="dv">1</span> <span class="op">+</span> x<span class="op">**</span><span class="dv">3</span> <span class="op">/</span> <span class="dv">10</span> <span class="op">+</span> de</span>
+<span id="cb22-26"><a aria-label="26"></a>    y <span class="op">=</span> te <span class="op">*</span> d <span class="op">+</span> de <span class="op">+</span> rng.standard_normal(n)</span>
+<span id="cb22-27"><a aria-label="27"></a>    <span class="cf">return</span> <span class="bu">dict</span>(y<span class="op">=</span>y, x<span class="op">=</span>x, z<span class="op">=</span>z, d<span class="op">=</span>d, d1<span class="op">=</span>d1, d0<span class="op">=</span>d0, te<span class="op">=</span>te)</span>
+<span id="cb22-28"><a aria-label="28"></a></span>
+<span id="cb22-29"><a aria-label="29"></a><span class="kw">def</span> linear(x):</span>
+<span id="cb22-30"><a aria-label="30"></a>    <span class="cf">return</span> np.column_stack([np.ones_like(x), x])</span>
+<span id="cb22-31"><a aria-label="31"></a></span>
+<span id="cb22-32"><a aria-label="32"></a><span class="kw">def</span> flexible(x, df<span class="op">=</span><span class="dv">6</span>):</span>
+<span id="cb22-33"><a aria-label="33"></a>    <span class="cf">return</span> np.asarray(dmatrix(<span class="ss">f"bs(x, df=</span><span class="sc">{</span>df<span class="sc">}</span><span class="ss">, degree=3) - 1"</span>, {<span class="st">"x"</span>: x}))</span>
+<span id="cb22-34"><a aria-label="34"></a></span>
+<span id="cb22-35"><a aria-label="35"></a><span class="kw">def</span> bols(y, d, x, basis<span class="op">=</span>linear):</span>
+<span id="cb22-36"><a aria-label="36"></a>    B <span class="op">=</span> basis(x)</span>
+<span id="cb22-37"><a aria-label="37"></a>    <span class="cf">return</span> np.linalg.lstsq(np.column_stack([d, B]), y, rcond<span class="op">=</span><span class="va">None</span>)[<span class="dv">0</span>][<span class="dv">0</span>]</span>
+<span id="cb22-38"><a aria-label="38"></a></span>
+<span id="cb22-39"><a aria-label="39"></a><span class="kw">def</span> b2sls(y, d, x, z, basis<span class="op">=</span>linear):</span>
+<span id="cb22-40"><a aria-label="40"></a>    B <span class="op">=</span> basis(x)</span>
+<span id="cb22-41"><a aria-label="41"></a>    X <span class="op">=</span> np.column_stack([d, B])</span>
+<span id="cb22-42"><a aria-label="42"></a>    Z <span class="op">=</span> np.column_stack([z, B])</span>
+<span id="cb22-43"><a aria-label="43"></a>    XZ <span class="op">=</span> X.T <span class="op">@</span> Z</span>
+<span id="cb22-44"><a aria-label="44"></a>    ZZ <span class="op">=</span> Z.T <span class="op">@</span> Z</span>
+<span id="cb22-45"><a aria-label="45"></a>    <span class="cf">return</span> np.linalg.solve(XZ <span class="op">@</span> np.linalg.solve(ZZ, XZ.T),</span>
+<span id="cb22-46"><a aria-label="46"></a>                          XZ <span class="op">@</span> np.linalg.solve(ZZ, Z.T <span class="op">@</span> y))[<span class="dv">0</span>]</span>
+<span id="cb22-47"><a aria-label="47"></a></span>
+<span id="cb22-48"><a aria-label="48"></a><span class="co"># IIVM solves the orthogonal AIPW-ratio LATE score</span></span>
+<span id="cb22-49"><a aria-label="49"></a><span class="kw">def</span> dml_late(s, n_folds<span class="op">=</span><span class="dv">5</span>):</span>
+<span id="cb22-50"><a aria-label="50"></a>    ml_g <span class="op">=</span> make_pipeline(SplineTransformer(n_knots<span class="op">=</span><span class="dv">6</span>, degree<span class="op">=</span><span class="dv">3</span>),</span>
+<span id="cb22-51"><a aria-label="51"></a>                         PolynomialFeatures(<span class="dv">2</span>, include_bias<span class="op">=</span><span class="va">False</span>),</span>
+<span id="cb22-52"><a aria-label="52"></a>                         RidgeCV(alphas<span class="op">=</span>np.logspace(<span class="op">-</span><span class="dv">3</span>, <span class="dv">2</span>, <span class="dv">10</span>)))</span>
+<span id="cb22-53"><a aria-label="53"></a>    ml_m <span class="op">=</span> make_pipeline(SplineTransformer(n_knots<span class="op">=</span><span class="dv">6</span>, degree<span class="op">=</span><span class="dv">3</span>),</span>
+<span id="cb22-54"><a aria-label="54"></a>                         LogisticRegression(C<span class="op">=</span><span class="fl">1e3</span>, max_iter<span class="op">=</span><span class="dv">1000</span>))</span>
+<span id="cb22-55"><a aria-label="55"></a>    ml_r <span class="op">=</span> make_pipeline(SplineTransformer(n_knots<span class="op">=</span><span class="dv">6</span>, degree<span class="op">=</span><span class="dv">3</span>),</span>
+<span id="cb22-56"><a aria-label="56"></a>                         PolynomialFeatures(<span class="dv">2</span>, include_bias<span class="op">=</span><span class="va">False</span>),</span>
+<span id="cb22-57"><a aria-label="57"></a>                         LogisticRegression(C<span class="op">=</span><span class="fl">1e3</span>, max_iter<span class="op">=</span><span class="dv">1000</span>))</span>
+<span id="cb22-58"><a aria-label="58"></a>    df <span class="op">=</span> pd.DataFrame({<span class="st">"y"</span>: s[<span class="st">"y"</span>], <span class="st">"d"</span>: s[<span class="st">"d"</span>],</span>
+<span id="cb22-59"><a aria-label="59"></a>                       <span class="st">"z"</span>: s[<span class="st">"z"</span>], <span class="st">"x"</span>: s[<span class="st">"x"</span>]})</span>
+<span id="cb22-60"><a aria-label="60"></a>    data <span class="op">=</span> DoubleMLData(df, y_col<span class="op">=</span><span class="st">"y"</span>, d_cols<span class="op">=</span><span class="st">"d"</span>,</span>
+<span id="cb22-61"><a aria-label="61"></a>                        z_cols<span class="op">=</span><span class="st">"z"</span>, x_cols<span class="op">=</span>[<span class="st">"x"</span>])</span>
+<span id="cb22-62"><a aria-label="62"></a>    dml <span class="op">=</span> DoubleMLIIVM(data, ml_g<span class="op">=</span>ml_g, ml_m<span class="op">=</span>ml_m, ml_r<span class="op">=</span>ml_r,</span>
+<span id="cb22-63"><a aria-label="63"></a>                       n_folds<span class="op">=</span>n_folds)</span>
+<span id="cb22-64"><a aria-label="64"></a>    dml.fit()</span>
+<span id="cb22-65"><a aria-label="65"></a>    <span class="cf">return</span> dml.coef[<span class="dv">0</span>]</span>
+<span id="cb22-66"><a aria-label="66"></a></span>
+<span id="cb22-67"><a aria-label="67"></a>SLOPE_LOW <span class="op">=</span> <span class="fl">0.1</span></span>
+<span id="cb22-68"><a aria-label="68"></a>SLOPE_HIGH <span class="op">=</span> <span class="dv">2</span> <span class="op">*</span> np.log(<span class="fl">0.975</span> <span class="op">/</span> <span class="fl">0.025</span>) <span class="op">/</span> np.pi</span>
+<span id="cb22-69"><a aria-label="69"></a></span>
+<span id="cb22-70"><a aria-label="70"></a><span class="co"># Population LATE, approximated from a very large sample</span></span>
+<span id="cb22-71"><a aria-label="71"></a>big <span class="op">=</span> sim(<span class="dv">2_000_000</span>, SLOPE_HIGH, rng)</span>
+<span id="cb22-72"><a aria-label="72"></a>LATE <span class="op">=</span> big[<span class="st">"te"</span>][big[<span class="st">"d1"</span>] <span class="op">&gt;</span> big[<span class="st">"d0"</span>]].mean()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+</div>
+</section>
+<section id="simulation-design-what-misspecification-looks-like" class="slide level2">
+<h2>Simulation Design: What Misspecification Looks Like</h2>
+<ul>
+<li>Each panel shows a true nonlinear relationship and its best linear fit</li>
+</ul>
+<aside class="notes">
+<p>These three panels visualize the two nonlinearities that drive the bias: - <strong>Left (instrument propensity):</strong> When <span class="math inline">\(s\)</span> is large, <span class="math inline">\(P(z_i=1\mid x_i)\)</span> follows a steep <span class="math inline">\(S\)</span>-curve near <span class="math inline">\(0\)</span> and <span class="math inline">\(1\)</span> in the tails. A straight-line fit misses the curvature, leaving a large nonlinear residual <span class="math inline">\(\Er[z_i\mid x_i] - L(z_i\mid x_i)\)</span>. - <strong>Middle (conditional treatment effect):</strong> <span class="math inline">\(\Delta(x_i) = 1 + x_i^3/10\)</span> is strongly nonlinear in the tails. - <strong>Right (outcome mean):</strong> <span class="math inline">\(\Er[y_i \mid x_i]\)</span> is also nonlinear, so a linear control cannot absorb all the <span class="math inline">\(x_i\)</span>-driven variation in <span class="math inline">\(y_i\)</span>.</p>
+<p>Because both the instrument propensity and the outcome mean are nonlinear, the product <span class="math inline">\(\Er[y_i\mid x_i](\Er[z_i\mid x_i] - L(z_i\mid x_i))\)</span> has a nonzero expectation, biasing linear-control 2SLS.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+<div id="db43ebca" class="cell" data-execution_count="14">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="iv_files/figure-revealjs/cell-15-output-1.png" width="1239" height="355"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="simulation-results-bias-grows-with-nonlinearity" class="slide level2">
+<h2>Simulation Results: Bias Grows with Nonlinearity</h2>
+<ul>
+<li>Mean bias relative to LATE, with linear and spline controls</li>
+</ul>
+<aside class="notes">
+<p>Each point averages 10 replications of size <span class="math inline">\(n = 100{,}000\)</span> so Monte Carlo noise is negligible and we are seeing pure asymptotic bias. When <span class="math inline">\(s = 0\)</span>, <span class="math inline">\(z_i\)</span> is independent of <span class="math inline">\(x_i\)</span> (so <span class="math inline">\(\Er[z_i \mid x_i]\)</span> is constant/linear) and linear-control 2SLS is unbiased. As <span class="math inline">\(s\)</span> increases, the bias of linear-control 2SLS grows rapidly and reaches roughly <span class="math inline">\(-1.0\)</span> at the strong-nonlinearity design—flipping the sign of the estimate relative to the true LATE of <span class="math inline">\(+0.76\)</span>! Replacing the linear control with a cubic B-spline (<code>df=6</code>) eliminates almost all of this bias across every value of <span class="math inline">\(s\)</span>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+<div id="9513496d" class="cell" data-execution_count="15">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="iv_files/figure-revealjs/cell-16-output-1.png" width="712" height="412"></p>
+</figure>
+</div>
+</div>
+</div>
+</section>
+<section id="doubly-robust-late-aipw" class="slide level2">
+<h2>Doubly Robust LATE: AIPW</h2>
+<ul>
+<li>Orthogonal score for the LATE, <span class="math inline">\(\theta_0\)</span> <span class="math display">\[
+\begin{aligned}
+\psi =\;&amp; \underbrace{\mu(1,x)-\mu(0,x)+H(p)(y-\mu(z,x))}_{\text{AIPW for }y} \\
+&amp;- \theta_0 \underbrace{\left[m(1,x)-m(0,x)+H(p)(d-m(z,x))\right]}_{\text{AIPW for }d}
+\end{aligned}
+\]</span></li>
+<li><span class="math inline">\(H(p)=z/p(x)-(1-z)/(1-p(x))\)</span></li>
+<li><span class="math inline">\(\mu(z,x)=\Er[y|z,x]\)</span>, <span class="math inline">\(m(z,x)=\Er[d|z,x]\)</span>, <span class="math inline">\(p(x)=\Er[z|x]\)</span></li>
+<li>Solving <span class="math inline">\(\En[\psi]=0\)</span> gives <span class="math inline">\(\hat\theta = \hat\tau_y/\hat\tau_d\)</span>, the AIPW ratio</li>
+<li><code>DoubleMLIIVM</code> estimates <span class="math inline">\(\theta_0\)</span> with cross-fitting</li>
+</ul>
+<aside class="notes">
+<p>The first underbraced term is the augmented inverse propensity weighted (AIPW) estimator of the reduced-form effect of <span class="math inline">\(z_i\)</span> on <span class="math inline">\(y_i\)</span>, and the second is the AIPW estimator of the first-stage effect of <span class="math inline">\(z_i\)</span> on <span class="math inline">\(d_i\)</span>. Their ratio identifies the unweighted population LATE <span class="math inline">\(\Er[y_i(1) - y_i(0) \mid d_i(1) &gt; d_i(0)]\)</span>.</p>
+<p>This is the Interactive IV Model (IIVM) score from section 13.2 of <span class="citation" data-cites="causalml2024">Chernozhukov et al. (<a href="#/references" role="doc-biblioref" onclick="">2024</a>)</span>, implemented directly in <code>DoubleMLIIVM</code>. Like the doubly robust matching estimator, each AIPW component is consistent if either its conditional mean (<span class="math inline">\(\mu\)</span> or <span class="math inline">\(m\)</span>) or the instrument propensity <span class="math inline">\(p(x)\)</span> is estimated consistently, and Neyman orthogonality plus cross-fitting ensures that flexible ML nuisance estimation does not distort the limiting distribution to first order. In the code above, <code>DoubleMLIIVM</code> automatically fits separate spline-based models for <span class="math inline">\(z=0\)</span> and <span class="math inline">\(z=1\)</span> (for <code>ml_g</code> and <code>ml_r</code>) and a spline logistic regression for <span class="math inline">\(p(x)\)</span> (<code>ml_m</code>).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="simulation-results-sampling-distributions" class="slide level2">
+<h2>Simulation Results: Sampling Distributions</h2>
+<ul>
+<li>Dashed line: LATE. Subtitles: mean bias relative to LATE.</li>
+</ul>
+<div id="b5a88fb3" class="cell" data-execution_count="16">
+<div class="cell-output cell-output-display">
+<div>
+<figure>
+<p><img data-src="iv_files/figure-revealjs/cell-17-output-1.png" width="1049" height="399"></p>
+</figure>
+</div>
+</div>
+</div>
+<aside class="notes">
+<p>Comparing the four estimators across 100 simulations of size <span class="math inline">\(n = 25{,}000\)</span>: - <strong>OLS</strong> is severely biased upward in both panels because the unobserved shock <span class="math inline">\(\epsilon_i^d\)</span> positively affects both <span class="math inline">\(d_i\)</span> and <span class="math inline">\(y_i\)</span>. - <strong>Weak nonlinearity (<span class="math inline">\(s = 0.1\)</span>):</strong> All three IV estimators are centered right on the LATE. - <strong>Strong nonlinearity (<span class="math inline">\(s \approx 2.33\)</span>):</strong> Linear-control 2SLS is centered near <span class="math inline">\(-0.3\)</span> (wrong sign!), while both spline 2SLS and <code>DoubleMLIIVM</code> stay close to the true LATE. - <strong>Spline 2SLS vs.&nbsp;IIVM:</strong> Notice two subtle differences. First, IIVM has somewhat higher variance because it uses inverse propensity weights <span class="math inline">\(1/p(x)\)</span> and <span class="math inline">\(1/(1-p(x))\)</span>, which grow large in the tails where <span class="math inline">\(p(x)\)</span> is near <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span>. Second, even with perfectly flexible controls, 2SLS estimates a <em>variance-weighted</em> average of conditional LATEs (weighted by <span class="math inline">\(\var(z_i \mid x_i) = p(x_i)(1-p(x_i))\)</span>), whereas IIVM targets the <em>unweighted</em> LATE—so the two can center on slightly different values when conditional LATEs vary with <span class="math inline">\(x_i\)</span>.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
+</section>
+<section id="lessons" class="slide level2">
+<h2>Lessons</h2>
+<ul>
+<li>Nonlinearity in <span class="math inline">\(\Er[z_i|x_i]\)</span> and <span class="math inline">\(\Er[y_i|x_i]\)</span> can produce large 2SLS bias</li>
+<li>A strong instrument does not prevent this bias</li>
+<li>Fixes:
+<ul>
+<li>Flexible controls: polynomials or splines, saturated if discrete</li>
+<li>Doubly robust LATE with <code>DoubleMLIIVM</code></li>
+</ul></li>
+</ul>
+<aside class="notes">
+<p>The practical takeaway is to treat the functional form of controls in 2SLS with the same care as in matching or regression adjustment. Always check whether a linear model for <span class="math inline">\(\Er[z_i \mid x_i]\)</span> is reasonable—especially when <span class="math inline">\(z_i\)</span> is binary and its probability approaches <span class="math inline">\(0\)</span> or <span class="math inline">\(1\)</span> for some covariate values.</p>
+<p>When there are only a few covariates, flexible controls (splines, polynomials, or full saturation for discrete controls) are simple and effective. When <span class="math inline">\(x_i\)</span> is high-dimensional, <code>DoubleMLIIVM</code> lets you use machine learning to control for <span class="math inline">\(x_i\)</span> while targeting the unweighted LATE. Keep in mind that <code>DoubleMLIIVM</code> specifically requires a binary instrument, a binary treatment, monotonicity, and overlap (<span class="math inline">\(0 &lt; p(x) &lt; 1\)</span>); with continuous treatments or multiple instruments, other methods (such as partially linear IV <code>DoubleMLPLIV</code>) are needed.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section></section>
 <section>
 <section id="weak-instruments" class="title-slide slide level1 center">
@@ -897,91 +1241,104 @@ y_i = \pi_0^y + \pi_1^y z_i + u_i^y
 <section id="weak-instrument-simulation" class="slide level2">
 <h2>Weak Instrument Simulation</h2>
 <ul>
-<li><p>First stage <span class="math inline">\(X = Z\gamma + e\)</span>, simulation with <span class="math inline">\(\Er[Z_i Z_i] = I\)</span> and <span class="math inline">\(e \sim N(0,0.25)\)</span>, so first stage <span class="math inline">\(t \approx \sqrt{n}\gamma/0.5\)</span></p></li>
+<li><p>First stage <span class="math inline">\(X = Z\gamma + e\)</span>, simulation with <span class="math inline">\(\Er[Z_i^2] = 1\)</span> and <span class="math inline">\(e \sim N(0,0.25)\)</span>, so first stage <span class="math inline">\(t \approx \sqrt{n}\gamma/0.5\)</span></p></li>
 <li><p>Distribution of <span class="math inline">\(\hat{\beta}^{2SLS}\)</span> with <span class="math inline">\(\gamma = 1\)</span>, <span class="math inline">\(\gamma=0.5\)</span>, <span class="math inline">\(\gamma=0.2\)</span>, and <span class="math inline">\(\gamma=0.1\)</span> and <span class="math inline">\(n=100\)</span></p>
 <ul>
 <li>implies first stage t-statistics of <span class="math inline">\(20\)</span>, <span class="math inline">\(10\)</span>, <span class="math inline">\(4\)</span>, and <span class="math inline">\(2\)</span></li>
 </ul></li>
 </ul>
+<aside class="notes">
+<p>This simulation illustrates what goes wrong with standard 2SLS inference when the first stage is weak. Even though the instrument is strictly exogenous and relevant (<span class="math inline">\(\gamma &gt; 0\)</span>), when the expected first-stage <span class="math inline">\(t\)</span>-statistic is modest (like <span class="math inline">\(2\)</span> or <span class="math inline">\(4\)</span>, corresponding to <span class="math inline">\(F \approx 4\)</span> or <span class="math inline">\(16\)</span>), the denominator <span class="math inline">\(\hat{\pi}_1^x\)</span> has substantial probability of being near zero. Dividing by a noisy denominator makes <span class="math inline">\(\hat{\beta}^{2SLS}\)</span> heavily skewed and biased toward OLS, and makes the usual Wald <span class="math inline">\(t\)</span>-statistic non-normal—meaning standard <span class="math inline">\(95\%\)</span> confidence intervals can severely undercover.</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="weak-instrument-simulation-hatbeta2sls" class="slide level2">
 <h2>Weak Instrument Simulation : <span class="math inline">\(\hat{\beta}^{2SLS}\)</span></h2>
-<div id="5089a8ce" class="cell" data-execution_count="13">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb22"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb22-1"><a aria-label="1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
-<span id="cb22-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
-<span id="cb22-3"><a aria-label="3"></a><span class="im">import</span> scipy</span>
-<span id="cb22-4"><a aria-label="4"></a>n <span class="op">=</span> <span class="dv">100</span></span>
-<span id="cb22-5"><a aria-label="5"></a>gamma <span class="op">=</span> [<span class="dv">1</span>,<span class="fl">0.5</span>, <span class="fl">0.2</span>,<span class="fl">0.1</span>]</span>
-<span id="cb22-6"><a aria-label="6"></a>sig <span class="op">=</span> <span class="fl">0.5</span></span>
-<span id="cb22-7"><a aria-label="7"></a>Exe<span class="op">=</span><span class="fl">1.0</span></span>
-<span id="cb22-8"><a aria-label="8"></a></span>
-<span id="cb22-9"><a aria-label="9"></a><span class="kw">def</span> simiv(n,gamma,sig, b0, Exe):</span>
-<span id="cb22-10"><a aria-label="10"></a>   z <span class="op">=</span> np.random.randn(n)</span>
-<span id="cb22-11"><a aria-label="11"></a>   xe <span class="op">=</span> np.random.randn(n)</span>
-<span id="cb22-12"><a aria-label="12"></a>   x <span class="op">=</span> z<span class="op">*</span>gamma <span class="op">+</span> (xe<span class="op">*</span>Exe <span class="op">+</span> np.random.randn(n))<span class="op">/</span>np.sqrt(<span class="dv">1</span><span class="op">+</span>Exe<span class="op">**</span><span class="dv">2</span>)<span class="op">*</span>sig</span>
-<span id="cb22-13"><a aria-label="13"></a>   e <span class="op">=</span> xe <span class="op">+</span> np.random.randn(n)</span>
-<span id="cb22-14"><a aria-label="14"></a>   y <span class="op">=</span> x<span class="op">*</span>b0 <span class="op">+</span> e</span>
-<span id="cb22-15"><a aria-label="15"></a>   <span class="cf">return</span>(y,x,z)</span>
-<span id="cb22-16"><a aria-label="16"></a></span>
-<span id="cb22-17"><a aria-label="17"></a><span class="kw">def</span> b2sls(y,x,z) :</span>
-<span id="cb22-18"><a aria-label="18"></a>    <span class="cf">return</span>(np.dot(z,y)<span class="op">/</span>np.dot(z,x))</span>
-<span id="cb22-19"><a aria-label="19"></a></span>
-<span id="cb22-20"><a aria-label="20"></a>S <span class="op">=</span> <span class="dv">10_000</span></span>
-<span id="cb22-21"><a aria-label="21"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">2</span>,<span class="dv">2</span>)</span>
-<span id="cb22-22"><a aria-label="22"></a>x <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">3</span>,<span class="dv">3</span>,num<span class="op">=</span><span class="dv">300</span>)</span>
-<span id="cb22-23"><a aria-label="23"></a>b0 <span class="op">=</span> <span class="dv">1</span></span>
-<span id="cb22-24"><a aria-label="24"></a></span>
-<span id="cb22-25"><a aria-label="25"></a><span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(gamma)):</span>
-<span id="cb22-26"><a aria-label="26"></a>    se <span class="op">=</span> np.sqrt(<span class="dv">2</span><span class="op">/</span>n)<span class="op">/</span>(gamma[j])</span>
-<span id="cb22-27"><a aria-label="27"></a>    phix <span class="op">=</span> scipy.stats.norm(loc<span class="op">=</span>b0,scale<span class="op">=</span>se).pdf(x<span class="op">*</span>se <span class="op">+</span> b0)</span>
-<span id="cb22-28"><a aria-label="28"></a>    b <span class="op">=</span> np.array([(<span class="kw">lambda</span> x: b2sls(x[<span class="dv">0</span>],x[<span class="dv">1</span>],x[<span class="dv">2</span>]))(simiv(n,gamma[j],sig,b0,Exe)) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(S)])</span>
-<span id="cb22-29"><a aria-label="29"></a>    sns.histplot(b, ax<span class="op">=</span>ax.flat[j], stat<span class="op">=</span><span class="st">'density'</span>)</span>
-<span id="cb22-30"><a aria-label="30"></a>    ax.flat[j].set_title(<span class="ss">f"First stage E[t]=</span><span class="sc">{</span>np<span class="sc">.</span>sqrt(n)<span class="op">*</span>gamma[j]<span class="op">/</span>sig<span class="sc">:.3}</span><span class="ss">"</span>)</span>
-<span id="cb22-31"><a aria-label="31"></a>    ax.flat[j].plot(x<span class="op">*</span>se<span class="op">+</span>b0,phix)</span>
-<span id="cb22-32"><a aria-label="32"></a>    ax.flat[j].set_xlim(<span class="op">-</span><span class="dv">3</span><span class="op">*</span>se <span class="op">+</span><span class="dv">1</span>,<span class="dv">3</span><span class="op">*</span>se<span class="op">+</span><span class="dv">1</span>)</span>
-<span id="cb22-33"><a aria-label="33"></a></span>
-<span id="cb22-34"><a aria-label="34"></a>fig.tight_layout()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="7f66bb9b" class="cell" data-execution_count="17">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a aria-label="1"></a><span class="im">import</span> seaborn <span class="im">as</span> sns</span>
+<span id="cb23-2"><a aria-label="2"></a><span class="im">import</span> numpy <span class="im">as</span> np</span>
+<span id="cb23-3"><a aria-label="3"></a><span class="im">import</span> scipy</span>
+<span id="cb23-4"><a aria-label="4"></a>n <span class="op">=</span> <span class="dv">100</span></span>
+<span id="cb23-5"><a aria-label="5"></a>gamma <span class="op">=</span> [<span class="dv">1</span>,<span class="fl">0.5</span>, <span class="fl">0.2</span>,<span class="fl">0.1</span>]</span>
+<span id="cb23-6"><a aria-label="6"></a>sig <span class="op">=</span> <span class="fl">0.5</span></span>
+<span id="cb23-7"><a aria-label="7"></a>Exe<span class="op">=</span><span class="fl">1.0</span></span>
+<span id="cb23-8"><a aria-label="8"></a></span>
+<span id="cb23-9"><a aria-label="9"></a><span class="kw">def</span> simiv(n,gamma,sig, b0, Exe):</span>
+<span id="cb23-10"><a aria-label="10"></a>   z <span class="op">=</span> np.random.randn(n)</span>
+<span id="cb23-11"><a aria-label="11"></a>   xe <span class="op">=</span> np.random.randn(n)</span>
+<span id="cb23-12"><a aria-label="12"></a>   x <span class="op">=</span> z<span class="op">*</span>gamma <span class="op">+</span> (xe<span class="op">*</span>Exe <span class="op">+</span> np.random.randn(n))<span class="op">/</span>np.sqrt(<span class="dv">1</span><span class="op">+</span>Exe<span class="op">**</span><span class="dv">2</span>)<span class="op">*</span>sig</span>
+<span id="cb23-13"><a aria-label="13"></a>   e <span class="op">=</span> xe <span class="op">+</span> np.random.randn(n)</span>
+<span id="cb23-14"><a aria-label="14"></a>   y <span class="op">=</span> x<span class="op">*</span>b0 <span class="op">+</span> e</span>
+<span id="cb23-15"><a aria-label="15"></a>   <span class="cf">return</span>(y,x,z)</span>
+<span id="cb23-16"><a aria-label="16"></a></span>
+<span id="cb23-17"><a aria-label="17"></a><span class="kw">def</span> b2sls(y,x,z) :</span>
+<span id="cb23-18"><a aria-label="18"></a>    <span class="cf">return</span>(np.dot(z,y)<span class="op">/</span>np.dot(z,x))</span>
+<span id="cb23-19"><a aria-label="19"></a></span>
+<span id="cb23-20"><a aria-label="20"></a>S <span class="op">=</span> <span class="dv">10_000</span></span>
+<span id="cb23-21"><a aria-label="21"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">2</span>,<span class="dv">2</span>)</span>
+<span id="cb23-22"><a aria-label="22"></a>x <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">3</span>,<span class="dv">3</span>,num<span class="op">=</span><span class="dv">300</span>)</span>
+<span id="cb23-23"><a aria-label="23"></a>b0 <span class="op">=</span> <span class="dv">1</span></span>
+<span id="cb23-24"><a aria-label="24"></a></span>
+<span id="cb23-25"><a aria-label="25"></a><span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(gamma)):</span>
+<span id="cb23-26"><a aria-label="26"></a>    se <span class="op">=</span> np.sqrt(<span class="dv">2</span><span class="op">/</span>n)<span class="op">/</span>(gamma[j])</span>
+<span id="cb23-27"><a aria-label="27"></a>    phix <span class="op">=</span> scipy.stats.norm(loc<span class="op">=</span>b0,scale<span class="op">=</span>se).pdf(x<span class="op">*</span>se <span class="op">+</span> b0)</span>
+<span id="cb23-28"><a aria-label="28"></a>    b <span class="op">=</span> np.array([(<span class="kw">lambda</span> x: b2sls(x[<span class="dv">0</span>],x[<span class="dv">1</span>],x[<span class="dv">2</span>]))(simiv(n,gamma[j],sig,b0,Exe)) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(S)])</span>
+<span id="cb23-29"><a aria-label="29"></a>    sns.histplot(b, ax<span class="op">=</span>ax.flat[j], stat<span class="op">=</span><span class="st">'density'</span>)</span>
+<span id="cb23-30"><a aria-label="30"></a>    ax.flat[j].set_title(<span class="ss">f"First stage E[t]=</span><span class="sc">{</span>np<span class="sc">.</span>sqrt(n)<span class="op">*</span>gamma[j]<span class="op">/</span>sig<span class="sc">:.3}</span><span class="ss">"</span>)</span>
+<span id="cb23-31"><a aria-label="31"></a>    ax.flat[j].plot(x<span class="op">*</span>se<span class="op">+</span>b0,phix)</span>
+<span id="cb23-32"><a aria-label="32"></a>    ax.flat[j].set_xlim(<span class="op">-</span><span class="dv">3</span><span class="op">*</span>se <span class="op">+</span><span class="dv">1</span>,<span class="dv">3</span><span class="op">*</span>se<span class="op">+</span><span class="dv">1</span>)</span>
+<span id="cb23-33"><a aria-label="33"></a></span>
+<span id="cb23-34"><a aria-label="34"></a>fig.tight_layout()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 </section>
-<section id="weak-instrument-simulation-hatbeta2sls-output" class="slide level2 output-location-slide"><h2>Weak Instrument Simulation : <span class="math inline">\(\hat{\beta}^{2SLS}\)</span></h2><div class="cell output-location-slide" data-execution_count="13">
+<section id="weak-instrument-simulation-hatbeta2sls-output" class="slide level2 output-location-slide"><h2>Weak Instrument Simulation : <span class="math inline">\(\hat{\beta}^{2SLS}\)</span></h2><div class="cell output-location-slide" data-execution_count="17">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="iv_files/figure-revealjs/cell-14-output-1.png" width="952" height="470"></p>
+<p><img data-src="iv_files/figure-revealjs/cell-18-output-1.png" width="952" height="470"></p>
 </figure>
 </div>
 </div>
 </div></section><section id="weak-instrument-simulation-t-stat" class="slide level2">
 <h2>Weak Instrument Simulation : t-stat</h2>
-<div id="9212785d" class="cell" data-execution_count="14">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb23"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb23-1"><a aria-label="1"></a><span class="kw">def</span> t2sls(y,x,z, b0<span class="op">=</span><span class="dv">1</span>) :</span>
-<span id="cb23-2"><a aria-label="2"></a>    b <span class="op">=</span> b2sls(y,x,z)</span>
-<span id="cb23-3"><a aria-label="3"></a>    u <span class="op">=</span> y <span class="op">-</span> x<span class="op">*</span>b</span>
-<span id="cb23-4"><a aria-label="4"></a>    se <span class="op">=</span> np.sqrt(u.var()<span class="op">*</span>np.dot(z,z)<span class="op">/</span>(np.dot(x,z)<span class="op">**</span><span class="dv">2</span>))</span>
-<span id="cb23-5"><a aria-label="5"></a>    t <span class="op">=</span> (b<span class="op">-</span>b0)<span class="op">/</span>se</span>
-<span id="cb23-6"><a aria-label="6"></a>    <span class="cf">return</span>(t)</span>
-<span id="cb23-7"><a aria-label="7"></a></span>
-<span id="cb23-8"><a aria-label="8"></a>S <span class="op">=</span> <span class="dv">10_000</span></span>
-<span id="cb23-9"><a aria-label="9"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">2</span>,<span class="dv">2</span>)</span>
-<span id="cb23-10"><a aria-label="10"></a>x <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">3</span>,<span class="dv">3</span>,num<span class="op">=</span><span class="dv">300</span>)</span>
-<span id="cb23-11"><a aria-label="11"></a>phix <span class="op">=</span> scipy.stats.norm.pdf(x)</span>
-<span id="cb23-12"><a aria-label="12"></a><span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(gamma)):</span>
-<span id="cb23-13"><a aria-label="13"></a>    ts <span class="op">=</span> np.array([(<span class="kw">lambda</span> x: t2sls(x[<span class="dv">0</span>],x[<span class="dv">1</span>],x[<span class="dv">2</span>],b0<span class="op">=</span>b0))(simiv(n,gamma[j],sig,b0,Exe)) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(S)])</span>
-<span id="cb23-14"><a aria-label="14"></a>    sns.histplot(ts, ax<span class="op">=</span>ax.flat[j], stat<span class="op">=</span><span class="st">'density'</span>)</span>
-<span id="cb23-15"><a aria-label="15"></a>    ax.flat[j].set_title(<span class="ss">f"First stage E[t]=</span><span class="sc">{</span>np<span class="sc">.</span>sqrt(n)<span class="op">*</span>gamma[j]<span class="op">/</span>sig<span class="sc">:.3}</span><span class="ss">"</span>)</span>
-<span id="cb23-16"><a aria-label="16"></a>    ax.flat[j].plot(x,phix)</span>
-<span id="cb23-17"><a aria-label="17"></a>    ax.flat[j].set_xlim(<span class="op">-</span><span class="dv">3</span>,<span class="dv">3</span>)</span>
-<span id="cb23-18"><a aria-label="18"></a></span>
-<span id="cb23-19"><a aria-label="19"></a>fig.tight_layout()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="dedb6ba2" class="cell" data-execution_count="18">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a aria-label="1"></a><span class="kw">def</span> t2sls(y,x,z, b0<span class="op">=</span><span class="dv">1</span>) :</span>
+<span id="cb24-2"><a aria-label="2"></a>    b <span class="op">=</span> b2sls(y,x,z)</span>
+<span id="cb24-3"><a aria-label="3"></a>    u <span class="op">=</span> y <span class="op">-</span> x<span class="op">*</span>b</span>
+<span id="cb24-4"><a aria-label="4"></a>    se <span class="op">=</span> np.sqrt(u.var()<span class="op">*</span>np.dot(z,z)<span class="op">/</span>(np.dot(x,z)<span class="op">**</span><span class="dv">2</span>))</span>
+<span id="cb24-5"><a aria-label="5"></a>    t <span class="op">=</span> (b<span class="op">-</span>b0)<span class="op">/</span>se</span>
+<span id="cb24-6"><a aria-label="6"></a>    <span class="cf">return</span>(t)</span>
+<span id="cb24-7"><a aria-label="7"></a></span>
+<span id="cb24-8"><a aria-label="8"></a>S <span class="op">=</span> <span class="dv">10_000</span></span>
+<span id="cb24-9"><a aria-label="9"></a>fig, ax <span class="op">=</span> plt.subplots(<span class="dv">2</span>,<span class="dv">2</span>)</span>
+<span id="cb24-10"><a aria-label="10"></a>x <span class="op">=</span> np.linspace(<span class="op">-</span><span class="dv">3</span>,<span class="dv">3</span>,num<span class="op">=</span><span class="dv">300</span>)</span>
+<span id="cb24-11"><a aria-label="11"></a>phix <span class="op">=</span> scipy.stats.norm.pdf(x)</span>
+<span id="cb24-12"><a aria-label="12"></a><span class="cf">for</span> j <span class="kw">in</span> <span class="bu">range</span>(<span class="bu">len</span>(gamma)):</span>
+<span id="cb24-13"><a aria-label="13"></a>    ts <span class="op">=</span> np.array([(<span class="kw">lambda</span> x: t2sls(x[<span class="dv">0</span>],x[<span class="dv">1</span>],x[<span class="dv">2</span>],b0<span class="op">=</span>b0))(simiv(n,gamma[j],sig,b0,Exe)) <span class="cf">for</span> _ <span class="kw">in</span> <span class="bu">range</span>(S)])</span>
+<span id="cb24-14"><a aria-label="14"></a>    sns.histplot(ts, ax<span class="op">=</span>ax.flat[j], stat<span class="op">=</span><span class="st">'density'</span>)</span>
+<span id="cb24-15"><a aria-label="15"></a>    ax.flat[j].set_title(<span class="ss">f"First stage E[t]=</span><span class="sc">{</span>np<span class="sc">.</span>sqrt(n)<span class="op">*</span>gamma[j]<span class="op">/</span>sig<span class="sc">:.3}</span><span class="ss">"</span>)</span>
+<span id="cb24-16"><a aria-label="16"></a>    ax.flat[j].plot(x,phix)</span>
+<span id="cb24-17"><a aria-label="17"></a>    ax.flat[j].set_xlim(<span class="op">-</span><span class="dv">3</span>,<span class="dv">3</span>)</span>
+<span id="cb24-18"><a aria-label="18"></a></span>
+<span id="cb24-19"><a aria-label="19"></a>fig.tight_layout()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </div>
 
 </section>
-<section id="weak-instrument-simulation-t-stat-output" class="slide level2 output-location-slide"><h2>Weak Instrument Simulation : t-stat</h2><div class="cell output-location-slide" data-execution_count="14">
+<section id="weak-instrument-simulation-t-stat-output" class="slide level2 output-location-slide"><h2>Weak Instrument Simulation : t-stat</h2><div class="cell output-location-slide" data-execution_count="18">
 <div class="cell-output cell-output-display">
 <div>
 <figure>
-<p><img data-src="iv_files/figure-revealjs/cell-15-output-1.png" width="953" height="470"></p>
+<p><img data-src="iv_files/figure-revealjs/cell-19-output-1.png" width="953" height="470"></p>
 </figure>
 </div>
 </div>
@@ -1000,13 +1357,13 @@ y_i = \pi_0^y + \pi_1^y z_i + u_i^y
 <ul>
 <li>Always report first stage “effective” F-statistic</li>
 </ul>
-<div id="2d7e88c3" class="cell" data-execution_count="15">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb24"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb24-1"><a aria-label="1"></a>y,x,z <span class="op">=</span> simiv(n,gamma[<span class="dv">3</span>],sig, b0, Exe)</span>
-<span id="cb24-2"><a aria-label="2"></a>model<span class="op">=</span>pf.feols(<span class="st">'y ~ 1 | 0 | x ~ z'</span>, pd.DataFrame({<span class="st">'y'</span>:y,<span class="st">'x'</span>:x, <span class="st">'z'</span>: z}))</span>
-<span id="cb24-3"><a aria-label="3"></a>model.IV_Diag()</span>
-<span id="cb24-4"><a aria-label="4"></a>model._eff_F</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
-<div class="cell-output cell-output-display" data-execution_count="15">
-<pre><code>np.float64(4.551876351976276)</code></pre>
+<div id="5b066ced" class="cell" data-execution_count="19">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb25"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb25-1"><a aria-label="1"></a>y,x,z <span class="op">=</span> simiv(n,gamma[<span class="dv">3</span>],sig, b0, Exe)</span>
+<span id="cb25-2"><a aria-label="2"></a>model<span class="op">=</span>pf.feols(<span class="st">'y ~ 1 | 0 | x ~ z'</span>, pd.DataFrame({<span class="st">'y'</span>:y,<span class="st">'x'</span>:x, <span class="st">'z'</span>: z}))</span>
+<span id="cb25-3"><a aria-label="3"></a>model.IV_Diag()</span>
+<span id="cb25-4"><a aria-label="4"></a>model._eff_F</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-display" data-execution_count="19">
+<pre><code>np.float64(12.17974439911521)</code></pre>
 </div>
 </div>
 <ul>
@@ -1034,6 +1391,19 @@ y_i = \pi_0^y + \pi_1^y z_i + u_i^y
 <li class="fragment">Lagrange multiplier</li>
 </ul></li>
 </ul>
+<aside class="notes">
+<p>Why do identification-robust tests work even when the first stage is arbitrarily weak? Take the Anderson–Rubin (AR) test: to test <span class="math inline">\(H_0: \beta = \beta_0\)</span>, we form <span class="math inline">\(y_i - X_i'\beta_0\)</span>. Under <span class="math inline">\(H_0\)</span>, this equals <span class="math inline">\(\epsilon_i\)</span>, which is orthogonal to <span class="math inline">\(Z_i\)</span> regardless of how weak the first stage is! So we simply test whether <span class="math inline">\(Z_i\)</span> predicts <span class="math inline">\(y_i - X_i'\beta_0\)</span> in a standard OLS regression—never dividing by the noisy first-stage coefficient <span class="math inline">\(\hat{\pi}_1^x\)</span>. Inverting the test (collecting all <span class="math inline">\(\beta_0\)</span> not rejected at the <span class="math inline">\(5\%\)</span> level) gives a valid <span class="math inline">\(95\%\)</span> confidence set, which can even be unbounded when the instrument is completely uninformative (honestly reflecting the lack of identification).</p>
+<style type="text/css">
+        span.MJX_Assistive_MathML {
+          position:absolute!important;
+          clip: rect(1px, 1px, 1px, 1px);
+          padding: 1px 0 0 0!important;
+          border: 0!important;
+          height: 1px!important;
+          width: 1px!important;
+          overflow: hidden!important;
+          display:block!important;
+      }</style></aside>
 </section>
 <section id="identification-robust-inference-1" class="slide level2">
 <h2>Identification Robust Inference</h2>
@@ -1044,13 +1414,13 @@ y_i = \pi_0^y + \pi_1^y z_i + u_i^y
 <li>downside: assumes homoscedasticity</li>
 </ul></li>
 </ul>
-<div id="de45916b" class="cell" data-execution_count="16">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb26"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb26-1"><a aria-label="1"></a>y,X <span class="op">=</span> dmatrices(<span class="st">"log_wage ~ 0 + years_of_schooling"</span>, data<span class="op">=</span>factor_data, return_type<span class="op">=</span><span class="st">'dataframe'</span>)</span>
-<span id="cb26-2"><a aria-label="2"></a>Z,controls <span class="op">=</span> dmatrices(<span class="st">"q4 ~  C(year_of_birth) + C(state_of_birth)"</span>, data<span class="op">=</span>factor_data, return_type<span class="op">=</span><span class="st">'dataframe'</span>)</span>
-<span id="cb26-3"><a aria-label="3"></a>controls.drop(<span class="st">"Intercept"</span>, axis<span class="op">=</span><span class="dv">1</span>,inplace<span class="op">=</span><span class="va">True</span>)</span>
-<span id="cb26-4"><a aria-label="4"></a>ivm <span class="op">=</span> ivmodels.KClass(<span class="dv">1</span>).fit(X<span class="op">=</span>X,y<span class="op">=</span>y,Z<span class="op">=</span>Z,C<span class="op">=</span>controls)</span>
-<span id="cb26-5"><a aria-label="5"></a>sa <span class="op">=</span> ivm.summary(X<span class="op">=</span>X,y<span class="op">=</span>y,Z<span class="op">=</span>Z,C<span class="op">=</span>controls, test<span class="op">=</span><span class="st">'anderson-rubin'</span>, feature_names<span class="op">=</span>[<span class="st">"years_of_schooling"</span>])</span>
-<span id="cb26-6"><a aria-label="6"></a><span class="bu">print</span>(sa)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="d4304faf" class="cell" data-execution_count="20">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb27"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb27-1"><a aria-label="1"></a>y,X <span class="op">=</span> dmatrices(<span class="st">"log_wage ~ 0 + years_of_schooling"</span>, data<span class="op">=</span>factor_data, return_type<span class="op">=</span><span class="st">'dataframe'</span>)</span>
+<span id="cb27-2"><a aria-label="2"></a>Z,controls <span class="op">=</span> dmatrices(<span class="st">"q4 ~  C(year_of_birth) + C(state_of_birth)"</span>, data<span class="op">=</span>factor_data, return_type<span class="op">=</span><span class="st">'dataframe'</span>)</span>
+<span id="cb27-3"><a aria-label="3"></a>controls.drop(<span class="st">"Intercept"</span>, axis<span class="op">=</span><span class="dv">1</span>,inplace<span class="op">=</span><span class="va">True</span>)</span>
+<span id="cb27-4"><a aria-label="4"></a>ivm <span class="op">=</span> ivmodels.KClass(<span class="dv">1</span>).fit(X<span class="op">=</span>X,y<span class="op">=</span>y,Z<span class="op">=</span>Z,C<span class="op">=</span>controls)</span>
+<span id="cb27-5"><a aria-label="5"></a>sa <span class="op">=</span> ivm.summary(X<span class="op">=</span>X,y<span class="op">=</span>y,Z<span class="op">=</span>Z,C<span class="op">=</span>controls, test<span class="op">=</span><span class="st">'anderson-rubin'</span>, feature_names<span class="op">=</span>[<span class="st">"years_of_schooling"</span>])</span>
+<span id="cb27-6"><a aria-label="6"></a><span class="bu">print</span>(sa)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Summary based on the anderson-rubin test.
 
@@ -1064,9 +1434,9 @@ Endogenous model statistic: 10.09, p-value: 0.001495
 </section>
 <section id="identification-robust-inference-2" class="slide level2">
 <h2>Identification Robust Inference</h2>
-<div id="7f368c81" class="cell" data-execution_count="17">
-<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb28"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb28-1"><a aria-label="1"></a>sl <span class="op">=</span> ivm.summary(X<span class="op">=</span>X,y<span class="op">=</span>y,Z<span class="op">=</span>Z,C<span class="op">=</span>controls, test<span class="op">=</span><span class="st">'lagrange multiplier'</span>, feature_names<span class="op">=</span>[<span class="st">"years_of_schooling"</span>])</span>
-<span id="cb28-2"><a aria-label="2"></a><span class="bu">print</span>(sl)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div id="97025aa5" class="cell" data-execution_count="21">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb29"><pre class="sourceCode numberSource python number-lines code-with-copy"><code class="sourceCode python"><span id="cb29-1"><a aria-label="1"></a>sl <span class="op">=</span> ivm.summary(X<span class="op">=</span>X,y<span class="op">=</span>y,Z<span class="op">=</span>Z,C<span class="op">=</span>controls, test<span class="op">=</span><span class="st">'lagrange multiplier'</span>, feature_names<span class="op">=</span>[<span class="st">"years_of_schooling"</span>])</span>
+<span id="cb29-2"><a aria-label="2"></a><span class="bu">print</span>(sl)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
 <pre><code>Summary based on the lagrange multiplier test.
 
